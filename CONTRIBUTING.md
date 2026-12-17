@@ -5,9 +5,11 @@ Thank you for helping improve the skill. Small, focused changes are easiest to r
 ## What to change
 
 - **Topic files** (`mobile/*.md`): keep them short and specific. A rule should say what to do
-  and why, and avoid duplicating another file or the `developer` skill. Update the router
+  and why, and avoid duplicating another file. Update the router
   table in `mobile/SKILL.md`, the file list in `AI-SETUP.md`, and the table in `README.md` if
   you add or rename a file.
+- **General engineering files** in `mobile/core/` are copied from the maintainer's
+  `developer-skill` repository, minus its web-only parts. Fix them in both places.
 - **Always-on rules** live in `mobile/SKILL.md`. Add to it sparingly; it loads on every task.
 - **Platform facts** (OS versions, store policies, package names) go stale. Cite the official
   source when you add one, and prefer telling the AI to check the current docs.

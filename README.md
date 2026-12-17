@@ -1,7 +1,7 @@
 # mobile-skill
 
 [![CI](https://github.com/m3lloo/mobile-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/m3lloo/mobile-skill/actions/workflows/ci.yml)
-![Version](https://img.shields.io/badge/version-0.1.0-blue)
+![Version](https://img.shields.io/badge/version-0.2.0-blue)
 ![Licence](https://img.shields.io/badge/licence-MIT-green)
 
 A skill that makes an AI coding agent work like a senior mobile engineer: sound architecture,
@@ -10,9 +10,8 @@ and release. It covers React Native (Expo), Flutter, native iOS (Swift), and nat
 (Kotlin). It is plain Markdown, so it works with Claude Code, Cursor, Codex, Copilot, and any
 agent that reads project instruction files.
 
-It is a **companion to [developer-skill](https://github.com/m3lloo/developer-skill)**, which
-supplies the general engineering rules (plan first, git and releases, docs, tests, security,
-legal, the closing status note). The installer offers to add it for you.
+It is **self-contained**: the general engineering rules (plan first, git and releases, docs,
+tests, security, legal, the closing status note) are built in, so there is nothing else to install.
 
 ## Quick start
 
@@ -26,8 +25,7 @@ Or, with a local clone:
 > Read `/path/to/mobile-skill/AI-SETUP.md` and install the mobile skill into this project.
 
 The AI copies the `mobile/` folder into your project (for Claude Code, to
-`.claude/skills/mobile/`), checks for the `developer` skill and asks before adding it, and
-tells you what it did. It copies files only: it runs no scripts and installs no packages.
+`.claude/skills/mobile/`), and tells you what it did. It copies files only: it runs no scripts and installs no packages.
 
 ## What you get
 
@@ -51,6 +49,15 @@ The AI always follows a short set of rules and reads one topic file per task.
 | Accessibility | `accessibility-localisation.md` | Accessibility and localisation checklists and test plans |
 | Debugging | `debugging.md` | Crash triage, logs and tools per platform, leaks, device-only bugs |
 | Upgrades | `upgrades.md` | Framework, SDK, and toolchain upgrades with a safe process |
+| Engineering | `core/git-and-releases.md` | Branches, Conventional Commits, no co-author lines, versioning, releases |
+| Engineering | `core/docs.md` | README, changelog, `.gitignore`, simulator screenshots |
+| Engineering | `core/testing.md` | What to test, regression tests, keeping CI green |
+| Engineering | `core/code-quality.md` | Structure, naming, safe cleanup of unused files |
+| Engineering | `core/legal.md` | Which laws apply, privacy policy, terms, project essentials |
+| Engineering | `core/backend.md` | APIs, auth, jobs, webhooks the app talks to |
+| Engineering | `core/database.md` | Schemas, migrations, backups, personal data |
+| Engineering | `core/deploy.md` | Environments, secrets, rollouts, rollbacks |
+| Engineering | `core/observability.md` | Logs, errors, metrics, alerts, incidents |
 | React Native | `stack-react-native.md` | Expo and React Native specifics |
 | Flutter | `stack-flutter.md` | Flutter and Dart specifics |
 | iOS | `stack-ios.md` | Swift and SwiftUI specifics |
@@ -79,6 +86,7 @@ Xcode, or Android Studio); the AI asks before installing any of it.
 mobile/                     The skill (this is what gets installed)
   SKILL.md                  Always-on rules, router, overrides, Sync registry
   *.md                      Topic and stack files
+  core/                     General engineering files (git, docs, tests, legal, backend)
   VERSION                   Skill version
 AI-SETUP.md                 Instructions the AI follows to install the skill
 AGENTS.md, CLAUDE.md        Instructions for agents working on this repository

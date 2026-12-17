@@ -4,7 +4,7 @@
 > accessibility or adding languages. Honour the `## Developer overrides` section of
 > `SKILL.md`. The short rules are in `ui-design.md`; this file is the working checklist and test
 > plan. Accessibility law and standards (for example the European Accessibility Act, ADA, WCAG
-> 2.2) may apply to the app: ask the developer where users are and see `../developer/legal.md`.
+> 2.2) may apply to the app: ask the developer where users are and see `core/legal.md`.
 
 ## 1. Accessibility build checklist (per screen)
 
@@ -56,7 +56,7 @@
 - **Images and icons** containing text or culture-specific symbols are localised; screenshots
   for the store listing are made per language (`store-listing.md`).
 - **Legal and content:** the privacy policy, terms, and support content exist per supported
-  language where the law requires it (`../developer/legal.md`).
+  language where the law requires it (`core/legal.md`).
 - Translate with context for translators (screenshots, notes); machine translation needs a
   human review for anything legal, medical, or financial.
 

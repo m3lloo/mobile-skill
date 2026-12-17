@@ -5,9 +5,8 @@
 steps exactly. This file is instructions for you, not part of the user's project: do not copy
 it into their project.
 
-The `mobile` skill is a **companion** to the `developer` skill (general engineering: plan
-first, git, docs, tests, security, legal). It expects the `developer` skill to sit beside it,
-and works with reduced rules without it.
+The `mobile` skill is **self-contained**: it includes the general engineering rules (git,
+docs, tests, security, legal) in `SKILL.md` and `core/`, so nothing else needs to be installed.
 
 ## 1. Find the source files
 
@@ -49,23 +48,14 @@ What the folder contains (all of it is copied):
   `data-and-networking.md`, `security-privacy.md`, `testing.md`, `store-release.md`,
   `recipes.md`, `ci-cd.md`, `store-listing.md`, `analytics-and-flags.md`,
   `accessibility-localisation.md`, `debugging.md`, `upgrades.md`
+- general engineering files in `core/`: `core/git-and-releases.md`, `core/docs.md`,
+  `core/testing.md`, `core/code-quality.md`, `core/legal.md`, `core/backend.md`,
+  `core/database.md`, `core/deploy.md`, `core/observability.md`
 - stack files: `stack-react-native.md`, `stack-flutter.md`, `stack-ios.md`,
   `stack-android.md` (the AI reads only the one that matches the project)
 - `VERSION`
 
-## 4. The companion `developer` skill
-
-The `mobile` files point to `../developer/` (the folder next to `mobile/`).
-
-1. Check whether `<project>/.claude/skills/developer/` or `<project>/.agents/skills/developer/`
-   exists (the same parent folder you installed `mobile` into).
-2. If it exists, leave it alone.
-3. If it is missing, **ask the user** whether to install it too. If yes, follow the
-   `AI-SETUP.md` in `https://github.com/m3lloo/developer-skill` (clone into a new temporary
-   folder outside the project, copy its `developer/` folder next to `mobile/`, delete the
-   temporary folder). If no, continue: `mobile` still works with its minimum rules.
-
-## 5. If it is already installed (update)
+## 4. If it is already installed (update)
 
 1. Read the installed `mobile/VERSION` and the source `mobile/VERSION`.
 2. Same version: tell the user it is up to date and stop.
@@ -88,7 +78,7 @@ The `mobile` files point to `../developer/` (the folder next to `mobile/`).
 7. Report: old and new version, the changelog highlights, the sections you preserved (with
    the number of entries in each), and which files you replaced, kept, or merged.
 
-## 6. Rules while installing
+## 5. Rules while installing
 
 - Only copy or write files. **Do not run any script, installer, or package manager** and
   install nothing (no SDKs, simulators, or libraries). Those need the user's approval later,
@@ -98,12 +88,11 @@ The `mobile` files point to `../developer/` (the folder next to `mobile/`).
 - If the project is a git repository, ask once whether the installed files should be committed
   or kept out of version control, and follow the answer.
 
-## 7. Finish
+## 6. Finish
 
 Tell the user, briefly:
 
-- the destination path, what was copied, the skill version from `VERSION`, and whether the
-  `developer` skill is present;
+- the destination path, what was copied, and the skill version from `VERSION`;
 - that they should restart or reload the session so the skill is picked up;
 - how it works: `SKILL.md` is read first and points to one topic file per task, plus the
   stack file for their framework; nothing is installed, submitted to a store, or pushed

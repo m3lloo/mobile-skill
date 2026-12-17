@@ -2,7 +2,7 @@
 
 > Part of the `mobile` skill. Read this file when setting up or changing build, test, signing,
 > and store-upload pipelines. Honour the `## Developer overrides` section of `SKILL.md`. Git
-> workflow, versioning, and GitHub Releases are in `../developer/git-and-releases.md`; store
+> workflow, versioning, and GitHub Releases are in `core/git-and-releases.md`; store
 > steps are in `store-release.md`; tests in `testing.md`. Action names, runner images, and tool
 > versions change: pin versions and check the current docs. **Never upload to a store from CI
 > unless the developer asked for that automation**, and never print or commit secrets.
@@ -84,7 +84,7 @@ distribute jobs trigger on tags (`v*`) and use environment secrets with required
 
 - Derive the user-facing version from the tag or `mobile` project source of truth and the build
   number from a monotonic value (CI run number or a counter); the store rejects repeats.
-- Tag, changelog entry, and GitHub Release follow the developer skill; attach the signed
+- Tag, changelog entry, and GitHub Release follow `core/git-and-releases.md`; attach the signed
   artefact and the symbols to the release when allowed.
 
 ## 7. Quality gates
@@ -93,7 +93,7 @@ distribute jobs trigger on tags (`v*`) and use environment secrets with required
   set threshold. Run a dependency vulnerability audit and report, don't hide, findings.
 - Upload symbols and mapping files (dSYMs, R8 mapping, source maps) on every release build so
   crashes stay readable (`store-release.md`).
-- Keep the workflow current with the toolchain and keep it green (`../developer/testing.md`).
+- Keep the workflow current with the toolchain and keep it green (`core/testing.md`).
 
 ## 8. Sync rules to record
 

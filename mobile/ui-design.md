@@ -2,8 +2,8 @@
 
 > Part of the `mobile` skill. Read this file for screens, components, accessibility, dark
 > mode, gestures, icons, and the states every screen needs. Honour the `## Developer
-> overrides` section of `SKILL.md`. For a website or a web view, use the developer skill's
-> `../developer/frontend.md` instead; this file is for native and cross-platform apps.
+> overrides` section of `SKILL.md`. This file is for native and cross-platform apps; it does not
+> cover websites or web views.
 
 ## 1. Feel native, look intentional
 

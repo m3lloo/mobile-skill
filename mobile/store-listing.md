@@ -41,7 +41,7 @@ Answer from the code and the SDK list, not from memory. Re-check at every releas
    tracking.
 3. Android: Data safety form (collection, sharing, encryption in transit, deletion option),
    permission declarations, and the account-deletion URL and in-app flow.
-4. Make the privacy policy match these answers exactly (`../developer/legal.md`).
+4. Make the privacy policy match these answers exactly (`core/legal.md`).
 5. Local-only data that never leaves the device is generally not "collected"; confirm against
    the current store definitions.
 

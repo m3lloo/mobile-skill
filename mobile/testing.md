@@ -3,10 +3,10 @@
 > Part of the `mobile` skill. Read this file for unit, component, UI, and end-to-end tests,
 > device coverage, and CI. Honour the `## Developer overrides` section of `SKILL.md`. General
 > testing rules (what to test, keeping tests and CI current and green) are in
-> `../developer/testing.md`; this file adds what is specific to apps.
+> `core/testing.md`; this file adds what is specific to apps.
 
-The developer skill's web-oriented testing advice (Playwright, browser viewports) does not
-apply to native apps; use the stack tools below. For a regression test you cannot run, say it was
+`core/testing.md` has web examples (Playwright, browser viewports) that do not apply to
+native apps; use the stack tools below. For a regression test you cannot run, say it was
 not seen failing.
 
 ## 1. The shape of the suite
@@ -64,7 +64,7 @@ Ask before adding a new test framework; reuse the one already in the project.
   run iOS jobs on macOS runners and Android on Linux where possible.
 - Keep signing keys and store credentials in CI secrets, never in the repo. Update the CI
   workflow whenever the build, test, or toolchain changes, and keep it green (see
-  `../developer/git-and-releases.md`).
+  `core/git-and-releases.md`).
 
 ## 6. Manual release testing
 

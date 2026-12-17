@@ -2,7 +2,7 @@
 
 > Part of the `mobile` skill. Read this file for project structure, layers, state, navigation,
 > and modularisation. Honour the `## Developer overrides` section of `SKILL.md`. General code
-> structure rules are in `../developer/code-quality.md`; this file adds what is specific to
+> structure rules are in `core/code-quality.md`; this file adds what is specific to
 > apps.
 
 ## 1. Principles

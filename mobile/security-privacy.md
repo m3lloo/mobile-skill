@@ -2,10 +2,9 @@
 
 > Part of the `mobile` skill. Read this file for secure storage, authentication, biometrics,
 > network security, reverse-engineering resistance, and privacy duties. Honour the `## Developer
-> overrides` section of `SKILL.md`. General security and legal rules are in
-> `../developer/security.md` and `../developer/legal.md`; this file adds what is specific to
-> apps. For a formal audit, use the bundled `../developer/security-review/` skill after asking
-> the user (it can be costly).
+> overrides` section of `SKILL.md`. General backend security is in `core/backend.md` and
+> legal rules in `core/legal.md`; this file adds what is specific to apps. For a formal audit
+> of the code, ask the user before running any paid or long review.
 
 ## 1. Assume the device is hostile
 
@@ -83,7 +82,7 @@ cannot hurt other users or the backend.
 ## 7. Privacy duties (this is also a store requirement)
 
 - **Privacy policy** reachable inside the app and in the store listing, accurate to what the app
-  and its SDKs actually do. Use `../developer/legal.md` to produce it and to work out which laws apply.
+  and its SDKs actually do. Use `core/legal.md` to produce it and to work out which laws apply.
 - **iOS:** App Privacy details ("nutrition labels"), a **privacy manifest** for the app and SDKs,
   usage-description strings, and App Tracking Transparency when tracking.
 - **Android:** the **Data safety** form, runtime permission rationales, and the Photo/Video and

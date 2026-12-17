@@ -2,7 +2,7 @@
 
 > Part of the `mobile` skill. Read this file for local storage, offline-first design, sync,
 > networking, caching, and push data. Honour the `## Developer overrides` section of
-> `SKILL.md`. Server-side design is in `../developer/backend.md` and `../developer/database.md`.
+> `SKILL.md`. Server-side design is in `core/backend.md` and `core/database.md`.
 
 ## 1. Offline-first by default
 
@@ -86,7 +86,7 @@
 
 - Store and send the minimum; never log request bodies, tokens, or personal data; strip
   personal data from analytics and crash reports (see `security-privacy.md`).
-- Provide data export and deletion where the law or store requires it (`../developer/legal.md`).
+- Provide data export and deletion where the law or store requires it (`core/legal.md`).
 
 ## 8. Sync rules to record
 

@@ -54,7 +54,7 @@
 4. Implement **Restore Purchases**, pending and failed states, refunds, grace periods, and
    upgrade/downgrade.
 5. Test with sandbox and test accounts for every state; never ship test products.
-6. Update store listing pricing text, privacy answers, and legal pages (`../developer/legal.md`).
+6. Update store listing pricing text, privacy answers, and legal pages (`core/legal.md`).
 
 ## 5. Location and maps
 

@@ -2,7 +2,7 @@
 
 > Part of the `mobile` skill. Read this file when adding analytics, A/B tests, feature flags,
 > or remote config. Honour the `## Developer overrides` section of `SKILL.md`. Consent and
-> legal duties are in `security-privacy.md` and `../developer/legal.md`. Ask before adding any
+> legal duties are in `security-privacy.md` and `core/legal.md`. Ask before adding any
 > analytics or experimentation SDK; each one is a privacy and size cost.
 
 ## 1. Analytics: measure decisions, not everything

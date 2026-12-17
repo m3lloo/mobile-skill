@@ -3,7 +3,7 @@
 > Part of the `mobile` skill. Read this file for signing, builds, TestFlight and Play tracks,
 > store listings, review, versioning, rollout, and crash reporting. Honour the `## Developer
 > overrides` section of `SKILL.md`. Git, tags, changelog, and GitHub Releases follow
-> `../developer/git-and-releases.md`. **Store requirements change often:** check the current
+> `core/git-and-releases.md`. **Store requirements change often:** check the current
 > App Store Review Guidelines, Google Play policies, and the target-SDK deadlines before
 > every submission. **Never submit, upload, or publish to a store without the developer's
 > explicit request**, and never handle their store credentials beyond what CI needs.
@@ -13,7 +13,7 @@
 - Two numbers per platform: a **user-facing version** (semantic, `1.4.0`; `CFBundleShortVersionString`
   and `versionName`) and a **build number** that must increase for every upload
   (`CFBundleVersion`, `versionCode`). Keep both derived from one source of truth.
-- The app version follows the same bump rules as `../developer/git-and-releases.md`; a store
+- The app version follows the same bump rules as `core/git-and-releases.md`; a store
   release maps to a git tag and a CHANGELOG entry. Add "What's new" text from the changelog.
 - Keep a **minimum supported version** server-side to force updates when an old version is unsafe.
 
@@ -45,7 +45,7 @@
 - Prepare: app name and subtitle, short and full description, keywords, category, screenshots
   for each required device size (phone, tablet if supported), an icon, a preview video if
   useful, support and marketing URLs, **privacy policy URL**, and age rating.
-- Use real screenshots of the real app (the developer skill can capture them) and no
+- Use real screenshots of the real app (from a simulator or device) and no
   misleading claims, competitor names, or fake reviews.
 - Complete the privacy questionnaires accurately: App Privacy details and privacy manifest on
   iOS, Data safety on Android, content rating, ads declaration, and target audience (families
@@ -79,7 +79,7 @@ Common causes of rejection; check before submitting:
 - Crash and error reporting (Firebase Crashlytics, Sentry, or the platform tools) with
   uploaded **dSYMs, mapping files, and source maps** so crashes are readable; strip personal data.
 - Track crash-free users and sessions, ANRs and hangs, startup time, and adoption of the new
-  version; alert on regressions (see `../developer/observability.md`).
+  version; alert on regressions (see `core/observability.md`).
 - Read store reviews and support requests; turn recurring complaints into tracked issues.
 
 ## 8. Release checklist

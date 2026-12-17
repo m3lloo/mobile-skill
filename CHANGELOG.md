@@ -6,6 +6,16 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-17
+
+### Changed
+
+- The skill is now **self-contained**: the general engineering rules (plan first, git and
+  releases, docs, tests, legal, backend, database, deploy, observability, closing status note,
+  mandatory-rules clause) are built into `SKILL.md` and `mobile/core/`. The separate `developer`
+  skill is no longer needed.
+- Web-only advice (Playwright screenshots and tests) replaced with simulator and device guidance.
+
 ## [0.1.0] - 2026-12-17
 
 ### Added

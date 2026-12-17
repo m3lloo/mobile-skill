@@ -24,6 +24,7 @@ else {
 }
 
 const topics = readdirSync(SKILL).filter((f) => f.endsWith('.md') && f !== 'SKILL.md');
+const core = readdirSync(join(SKILL, 'core')).filter((f) => f.endsWith('.md')).map((f) => `core/${f}`);
 const setupText = read(join(ROOT, 'AI-SETUP.md'));
 const readmeText = read(join(ROOT, 'README.md'));
 for (const t of topics) {
@@ -34,16 +35,26 @@ for (const t of topics) {
   if (!text.replace(/\s*\n>?\s*/g, ' ').includes('Developer overrides')) fail(`${t} does not point to the Developer overrides section`);
 }
 
-for (const m of skillText.matchAll(/`([a-z][a-z-]*\.md)`/g)) {
+for (const c of core) {
+  if (!skillText.includes(`\`${c}\``)) fail(`SKILL.md router does not mention ${c}`);
+  if (!setupText.includes(`\`${c}\``)) fail(`AI-SETUP.md does not list ${c}`);
+  if (!readmeText.includes(`\`${c}\``)) fail(`README.md table does not list ${c}`);
+  if (!read(join(SKILL, c)).replace(/\s*\n>?\s*/g, ' ').includes('Developer overrides')) fail(`${c} does not point to the Developer overrides section`);
+}
+
+for (const m of skillText.matchAll(/`((?:core\/)?[a-z][a-z-]*\.md)`/g)) {
   if (!existsSync(join(SKILL, m[1]))) fail(`SKILL.md names a missing file: ${m[1]}`);
 }
 
-// Links between topic files, like `testing.md`, must resolve; ../developer/ links are optional companions.
-for (const t of topics) {
+// Links between topic files, like `testing.md`, must resolve; links into the separate developer skill are not allowed.
+for (const t of [...topics, ...core]) {
   const text = read(join(SKILL, t));
-  for (const m of text.matchAll(/`([a-z][a-z-]*\.md)`/g)) {
-    if (!existsSync(join(SKILL, m[1]))) fail(`${t} cites a missing file: ${m[1]}`);
+  const dir = t.startsWith('core/') ? join(SKILL, 'core') : SKILL;
+  for (const m of text.matchAll(/`((?:\.\.\/|core\/)?[a-z][a-z-]*\.md)`/g)) {
+    if (m[1] === 'SKILL.md' || m[1] === '../SKILL.md') continue;
+    if (!existsSync(join(dir, m[1]))) fail(`${t} cites a missing file: ${m[1]}`);
   }
+  if (/\.\.\/developer\//.test(text)) fail(`${t} still points to the separate developer skill`);
 }
 
 const version = read(join(SKILL, 'VERSION')).trim();
@@ -54,7 +65,7 @@ if (!top) fail('CHANGELOG.md has no released version heading');
 else if (top[1] !== version) fail(`VERSION is ${version} but the newest CHANGELOG entry is ${top[1]}`);
 if (!/^## \[Unreleased\]/m.test(changelog)) fail('CHANGELOG.md needs an "## [Unreleased]" heading');
 
-for (const f of ['README.md', 'AI-SETUP.md', 'AGENTS.md', 'CONTRIBUTING.md', 'mobile/SKILL.md', ...topics.map((t) => `mobile/${t}`)]) {
+for (const f of ['README.md', 'AI-SETUP.md', 'AGENTS.md', 'CONTRIBUTING.md', 'mobile/SKILL.md', ...topics.map((t) => `mobile/${t}`), ...core.map((c) => `mobile/${c}`)]) {
   if (/AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|ghp_[A-Za-z0-9]{30,}/.test(read(join(ROOT, f)))) fail(`${f} looks like it contains a secret`);
 }
 
@@ -66,5 +77,5 @@ function done() {
     for (const e of errors) console.error(`  - ${e}`);
     process.exit(1);
   }
-  console.log(`validate-skill: ok (version ${read(join(SKILL, 'VERSION')).trim()}, ${topics.length} topic files)`);
+  console.log(`validate-skill: ok (version ${read(join(SKILL, 'VERSION')).trim()}, ${topics.length} topic files, ${core.length} core files)`);
 }
