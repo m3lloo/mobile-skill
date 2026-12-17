@@ -1,0 +1,111 @@
+# mobile-skill
+
+[![CI](https://github.com/m3lloo/mobile-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/m3lloo/mobile-skill/actions/workflows/ci.yml)
+![Version](https://img.shields.io/badge/version-0.1.0-blue)
+![Licence](https://img.shields.io/badge/licence-MIT-green)
+
+A skill that makes an AI coding agent work like a senior mobile engineer: sound architecture,
+native-feeling UI, offline-first data, platform and store rules, performance, security, tests,
+and release. It covers React Native (Expo), Flutter, native iOS (Swift), and native Android
+(Kotlin). It is plain Markdown, so it works with Claude Code, Cursor, Codex, Copilot, and any
+agent that reads project instruction files.
+
+It is a **companion to [developer-skill](https://github.com/m3lloo/developer-skill)**, which
+supplies the general engineering rules (plan first, git and releases, docs, tests, security,
+legal, the closing status note). The installer offers to add it for you.
+
+## Quick start
+
+Point your AI at this repository from inside **your own mobile project**:
+
+> Read https://github.com/m3lloo/mobile-skill/blob/main/AI-SETUP.md and install the mobile
+> skill into this project.
+
+Or, with a local clone:
+
+> Read `/path/to/mobile-skill/AI-SETUP.md` and install the mobile skill into this project.
+
+The AI copies the `mobile/` folder into your project (for Claude Code, to
+`.claude/skills/mobile/`), checks for the `developer` skill and asks before adding it, and
+tells you what it did. It copies files only: it runs no scripts and installs no packages.
+
+## What you get
+
+The AI always follows a short set of rules and reads one topic file per task.
+
+| Area | File | Covers |
+|---|---|---|
+| Core | `SKILL.md` | Mindset, always-on rules, the router, overrides, and the Sync registry |
+| Architecture | `architecture.md` | Layers, state, navigation, dependency injection, environments |
+| UI | `ui-design.md` | Native feel, layouts, accessibility, dark mode, gestures, states, localisation |
+| Platforms | `platform-guidelines.md` | iOS and Android rules, permissions, background work, notifications, deep links |
+| Performance | `performance.md` | Startup, lists, rendering, memory, battery, app size, profiling |
+| Data | `data-and-networking.md` | Offline-first, local storage, sync, networking, caching, push |
+| Security | `security-privacy.md` | Secure storage, auth, biometrics, hardening, privacy labels, data deletion |
+| Testing | `testing.md` | Unit, component, end-to-end, device matrix, mobile CI |
+| Release | `store-release.md` | Signing, TestFlight and Play tracks, listings, review, rollout, crash reporting |
+| Recipes | `recipes.md` | Camera, push, sign-in, purchases, location, background transfers, deep links |
+| CI/CD | `ci-cd.md` | Pipelines, signing from secrets, store upload, quality gates |
+| Listing | `store-listing.md` | Listing copy, screenshots, privacy worksheet, review notes, checklist |
+| Analytics | `analytics-and-flags.md` | Event design, consent, feature flags, remote config, A/B tests |
+| Accessibility | `accessibility-localisation.md` | Accessibility and localisation checklists and test plans |
+| Debugging | `debugging.md` | Crash triage, logs and tools per platform, leaks, device-only bugs |
+| Upgrades | `upgrades.md` | Framework, SDK, and toolchain upgrades with a safe process |
+| React Native | `stack-react-native.md` | Expo and React Native specifics |
+| Flutter | `stack-flutter.md` | Flutter and Dart specifics |
+| iOS | `stack-ios.md` | Swift and SwiftUI specifics |
+| Android | `stack-android.md` | Kotlin and Jetpack Compose specifics |
+
+## How it behaves
+
+- **It follows the rules every time.** Every rule is mandatory unless you explicitly waive
+  that rule; permanent waivers are recorded in a **Developer overrides** section.
+- **It plans before non-trivial work** and asks before installing anything, submitting to a
+  store, committing, or pushing.
+- **It checks facts that change.** OS versions, store policies, and package names go stale,
+  so the skill tells the AI to verify them against the official documentation.
+- **It keeps the project in sync.** When a change makes something else outdated (a permission
+  missing from the privacy answers, a string missing from a locale), it fixes it and records a
+  one-line rule in the **Sync registry**.
+
+## Requirements
+
+None to install the skill. Your project needs its own toolchain (Node and Expo, Flutter,
+Xcode, or Android Studio); the AI asks before installing any of it.
+
+## Repository layout
+
+```
+mobile/                     The skill (this is what gets installed)
+  SKILL.md                  Always-on rules, router, overrides, Sync registry
+  *.md                      Topic and stack files
+  VERSION                   Skill version
+AI-SETUP.md                 Instructions the AI follows to install the skill
+AGENTS.md, CLAUDE.md        Instructions for agents working on this repository
+scripts/validate-skill.mjs  Checks that the skill files are consistent
+.github/                    CI, release workflow, and templates
+```
+
+## Updating
+
+Updates are not automatic. Watch the repository's releases on GitHub, then ask your AI inside
+your project:
+
+> Read https://github.com/m3lloo/mobile-skill/blob/main/AI-SETUP.md and update the mobile
+> skill in this project.
+
+It compares versions, shows the changelog, warns you about files you edited by hand, and asks
+before changing anything. It always keeps your **Sync registry** and **Developer overrides**.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Run `node scripts/validate-skill.mjs` before you open a
+pull request.
+
+## Security
+
+See [SECURITY.md](SECURITY.md).
+
+## Licence
+
+[MIT](LICENSE).

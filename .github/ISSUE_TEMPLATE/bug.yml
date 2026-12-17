@@ -1,0 +1,31 @@
+name: Bug report
+description: The skill made an AI do something wrong, contradictory, or unsafe
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What did the AI do, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: Which file or rule is involved
+      description: For example `git-and-releases.md`, the "Branching" section. Quote the line if you can.
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and model
+      description: For example Claude Code, Cursor, Codex.
+  - type: input
+    id: version
+    attributes:
+      label: Skill version
+      description: The contents of `mobile/VERSION` in your installed copy.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The prompt you gave and the project type.

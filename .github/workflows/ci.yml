@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate skill files
+        run: node scripts/validate-skill.mjs
+
+      - name: Syntax-check scripts
+        run: |
+          find . -type f \( -name '*.mjs' -o -name '*.cjs' \) -not -path './.git/*' -print0 \
+            | xargs -0 -n1 node --check
