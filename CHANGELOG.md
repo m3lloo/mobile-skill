@@ -6,6 +6,14 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-17
+
+### Changed
+
+- `AI-SETUP.md` now adds the installed skill folder to the project's `.gitignore` by default
+  instead of asking whether to commit it. It never rewrites git history, and it skips this
+  if the user wants the skill committed.
+
 ## [0.2.0] - 2026-12-17
 
 ### Changed

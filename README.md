@@ -1,7 +1,7 @@
 # mobile-skill
 
 [![CI](https://github.com/m3lloo/mobile-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/m3lloo/mobile-skill/actions/workflows/ci.yml)
-![Version](https://img.shields.io/badge/version-0.2.0-blue)
+![Version](https://img.shields.io/badge/version-0.2.1-blue)
 ![Licence](https://img.shields.io/badge/licence-MIT-green)
 
 A skill that makes an AI coding agent work like a senior mobile engineer: sound architecture,
@@ -25,7 +25,7 @@ Or, with a local clone:
 > Read `/path/to/mobile-skill/AI-SETUP.md` and install the mobile skill into this project.
 
 The AI copies the `mobile/` folder into your project (for Claude Code, to
-`.claude/skills/mobile/`), and tells you what it did. It copies files only: it runs no scripts and installs no packages.
+`.claude/skills/mobile/`), and tells you what it did. It copies files only (and adds the skill folder to your `.gitignore`): it runs no scripts and installs no packages.
 
 ## What you get
 
