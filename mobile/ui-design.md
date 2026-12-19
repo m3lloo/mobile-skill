@@ -2,7 +2,7 @@
 
 > Part of the `mobile` skill. Read this file for screens, components, accessibility, dark
 > mode, gestures, icons, and the states every screen needs. Honour the `## Developer
-> overrides` section of `SKILL.md`. This file is for native and cross-platform apps; it does not
+> overrides` section of `.developer/project.md`. This file is for native and cross-platform apps; it does not
 > cover websites or web views.
 
 ## 1. Feel native, look intentional
@@ -85,7 +85,7 @@
 
 Design and build all of these, not just content:
 
-- **Loading:** skeleton or placeholder that matches the layout; a spinner only for short waits.
+- **Loading:** a skeleton that matches the layout (see "Skeletons, not spinners" below).
 - **Empty:** says what's missing and offers the next action; distinguish first use from no results.
 - **Error:** a plain message, what to do, and a retry; no raw errors.
 - **Offline:** show cached content with an unobtrusive banner, queue writes, and sync later.
@@ -93,6 +93,71 @@ Design and build all of these, not just content:
   settings.
 - **Partial and slow:** progress, cancellation, and timeouts.
 - **Forced update and maintenance:** a clear screen when the app version is no longer supported.
+
+### Skeletons, not spinners
+
+Every place that waits for data (screens, lists, cards, detail views, images, search results)
+shows a skeleton shaped like the final content, so nothing jumps when it arrives.
+
+- Never a full-screen or section spinner, and never the text "Loading…". Don't add a loading
+  state without its skeleton.
+- Build one reusable skeleton per component shape (card, row, avatar, text lines) and use it
+  everywhere. Shimmer or pulse it with the stack's own animation tool, and use a static tint
+  when reduce motion is on. SwiftUI has `.redacted(reason: .placeholder)` for this.
+- The only spinner allowed is a small activity indicator inside a button that is submitting
+  (the native pull-to-refresh control is also fine). Use a progress bar when the total is known.
+- Show a skeleton only after about 150 ms, keep it up for at least 300 ms once shown, and
+  mark it for screen readers as busy (announce when the content is ready).
+
+### Success dialog
+
+When a user-facing action finishes (saved, created, sent, paid, uploaded, submitted, deleted,
+a long task done), show a done dialog:
+
+- Open it **only after the action has really completed**: the server or local database
+  confirmed it, and the screen state (lists, counts, caches) is already updated behind the
+  dialog. Never show it optimistically; on failure show the error state instead.
+- Content: a check mark, a headline naming what was done ("Invoice sent"), one line with the
+  real result, a primary action (View it, Done), and an optional secondary one. Add the
+  platform's success haptic.
+- Use the platform's own presentation: a centered dialog or a bottom sheet (iOS `.sheet` or
+  alert, Android `Dialog` or `ModalBottomSheet`, Flutter `showDialog` or
+  `showModalBottomSheet`, React Native `Modal`). It is accessible: focus moves into it and back
+  on close, the back gesture dismisses it, and a screen reader announces it. It fits the small
+  phone at large text sizes.
+- Animate it: the dialog enters and exits with a short fade and scale or a sheet slide, and the
+  check mark draws in (a Lottie file, or a drawn path). Keep it about 600-900 ms, never block
+  the buttons, and skip or shorten it under reduce motion.
+- Use the app's one dialog component for all of them. A trivial change (a copy, a toggle)
+  gets a toast or snackbar instead.
+
+Animation tools by stack (web libraries such as Motion and Anime.js do not run in native
+code, so don't add them): React Native uses **Reanimated** (plus `lottie-react-native` for the
+check mark), Flutter uses its implicit and explicit animations (plus the `lottie` package),
+SwiftUI uses `withAnimation`, transitions, and `PhaseAnimator` (Lottie via `lottie-ios`), and
+Compose uses `AnimatedVisibility`, `animate*AsState`, and `Animatable` (Lottie via
+`lottie-compose`). Prefer what the project already uses, and ask before installing a package.
+
+### Additional UI patterns (run this checklist on every feature)
+
+Each screen or feature with the matching situation gets the matching pattern, in the same
+design system:
+
+- waits for data: **skeleton**
+- finished action: **success dialog**
+- no data: **empty state**
+- a failure: **error state with retry**
+- destructive action: **confirm dialog** naming the item
+- small result (copied, saved draft): **toast or snackbar**
+- submitting: **busy button, disabled while it runs**
+- form: **inline validation** and an unsaved-changes warning
+- long task with a known total: **progress**
+- lost connection: **offline banner**
+- permission denied: **explain and open settings**
+- unsupported version: **forced-update screen**
+
+Add a pattern here only if it applies to every app; project-specific ones go in
+`.developer/project.md` ("Project adaptations" in `SKILL.md`).
 
 ## 9. Forms, input, and common flows
 
@@ -116,5 +181,6 @@ Design and build all of these, not just content:
 - When a design token changes -> also update both themes, components using hard-coded values,
   and screenshots in the store listing.
 - When a string is added or changed -> also update every locale file and the screenshot tests.
-- When a screen or state is added -> also add its loading, empty, error, and offline states and
+- When a screen or state is added -> also add its skeleton, empty, error, and offline states and
   accessibility labels.
+- When an action is added that can finish -> also add its success dialog (after real completion).

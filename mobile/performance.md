@@ -1,7 +1,7 @@
 # Mobile performance
 
 > Part of the `mobile` skill. Read this file for startup time, lists, memory, battery, app
-> size, animations, and jank. Honour the `## Developer overrides` section of `SKILL.md`.
+> size, animations, and jank. Honour the `## Developer overrides` section of `.developer/project.md`.
 > **Measure before optimising**, on a real low-end device in a release build, and report
 > numbers, not guesses.
 

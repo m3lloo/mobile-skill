@@ -5,7 +5,7 @@
 > asks for a privacy policy, terms, cookie banner, or any legal or compliance page. Do not
 > load it for ordinary tasks that touch none of these. The AI **creates these files in the user's project**, drafted from what
 > the project actually does.
-> Honour the `## Developer overrides` section of `../SKILL.md` (rules the developer waived).
+> Honour the `## Developer overrides` section of `.developer/project.md` (rules the developer waived).
 
 **These are drafts, not legal advice.** Say so in your report, and recommend a lawyer review
 before launch, especially for payments, health, finance, children, or regulated industries.
@@ -212,7 +212,7 @@ Legal documents go stale the moment the product changes. On every push, check wh
 change touches data or third parties, and if so update the documents, the cookie banner, the
 "last updated" date, and the changelog in the same change.
 
-Add these to the **Sync registry** in `../SKILL.md` of the installed copy, adapted to the project's
+Add these to the **Sync registry** in `.developer/project.md`, adapted to the project's
 real paths:
 
 - When a form field, table, or API starts collecting a new kind of personal data → also update

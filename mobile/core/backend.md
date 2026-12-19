@@ -4,7 +4,7 @@
 > caching, webhooks, and server-side logic. It is stack-agnostic: use the project's own
 > language, framework, and libraries. Security details live in `../security-privacy.md`; data in
 > `database.md`; running it in `deploy.md` and `observability.md`.
-> Honour the `## Developer overrides` section of `../SKILL.md` (rules the developer waived).
+> Honour the `## Developer overrides` section of `.developer/project.md` (rules the developer waived).
 
 ## 1. Structure
 

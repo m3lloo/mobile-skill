@@ -2,7 +2,7 @@
 
 > Part of the `mobile` skill. Read this file for signing, builds, TestFlight and Play tracks,
 > store listings, review, versioning, rollout, and crash reporting. Honour the `## Developer
-> overrides` section of `SKILL.md`. Git, tags, changelog, and GitHub Releases follow
+> overrides` section of `.developer/project.md`. Git, tags, changelog, and GitHub Releases follow
 > `core/git-and-releases.md`. **Store requirements change often:** check the current
 > App Store Review Guidelines, Google Play policies, and the target-SDK deadlines before
 > every submission. **Never submit, upload, or publish to a store without the developer's

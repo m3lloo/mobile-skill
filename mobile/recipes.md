@@ -1,7 +1,7 @@
 # Feature recipes
 
 > Part of the `mobile` skill. Read this file when building one of the common features below.
-> Honour the `## Developer overrides` section of `SKILL.md`. Each recipe is a checklist of
+> Honour the `## Developer overrides` section of `.developer/project.md`. Each recipe is a checklist of
 > decisions and steps, not copy-paste code: use the project's stack file for the APIs, and
 > check the current platform docs for names and versions. Ask before adding any package.
 

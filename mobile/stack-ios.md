@@ -1,7 +1,7 @@
 # Stack: native iOS (Swift)
 
 > Part of the `mobile` skill. Read this file when the project is a native iOS app (also
-> iPadOS). Honour the `## Developer overrides` section of `SKILL.md`. Shared rules live in the
+> iPadOS). Honour the `## Developer overrides` section of `.developer/project.md`. Shared rules live in the
 > other `mobile/` files; this file only adds what is specific to this stack. Check Apple's
 > current documentation before relying on an API, version, or requirement.
 

@@ -2,7 +2,7 @@
 
 > Part of the `mobile` skill (core engineering rules). Read this file when you create files or folders, refactor,
 > organise a project, or clean up unused code.
-> Honour the `## Developer overrides` section of `../SKILL.md` (rules the developer waived).
+> Honour the `## Developer overrides` section of `.developer/project.md` (rules the developer waived).
 
 ## 1. No spaghetti code
 

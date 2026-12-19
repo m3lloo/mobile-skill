@@ -3,7 +3,7 @@
 > Part of the `mobile` skill. Read this file when upgrading the framework (Expo SDK, React
 > Native, Flutter), the OS targets (targetSdk, minimum iOS), the build tools (Xcode, Gradle,
 > AGP, Kotlin, Swift), or major libraries. Honour the `## Developer overrides` section of
-> `SKILL.md`. Never assume a version or a migration step from memory: read the official
+> `.developer/project.md`. Never assume a version or a migration step from memory: read the official
 > upgrade guide and release notes for the exact versions involved, and **ask before
 > installing or changing dependencies**.
 

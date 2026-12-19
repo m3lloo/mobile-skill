@@ -6,6 +6,24 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-19
+
+### Added
+
+- UI rules in `ui-design.md`: skeletons replace spinners and "Loading…" text, an animated
+  success dialog (shown only after the action truly completed, using each stack's own
+  animation tools), and a checklist of additional UI patterns.
+- `.developer/project.md`: a gitignored file, outside the skill folder, where the AI records
+  what it adapts to the project. Setup creates it and updates never touch it.
+
+### Changed
+
+- The Sync registry and Developer overrides moved out of `SKILL.md` into
+  `.developer/project.md`, so updates can no longer lose them. Updates migrate existing
+  entries once, unchanged.
+- Updating an `AGENTS.md` or Cursor install now refreshes the skill section instead of skipping it.
+- The closing status note is now a checklist with one item per line instead of one line.
+
 ## [0.2.1] - 2026-12-17
 
 ### Changed

@@ -2,7 +2,7 @@
 
 > Part of the `mobile` skill. Read this file for secure storage, authentication, biometrics,
 > network security, reverse-engineering resistance, and privacy duties. Honour the `## Developer
-> overrides` section of `SKILL.md`. General backend security is in `core/backend.md` and
+> overrides` section of `.developer/project.md`. General backend security is in `core/backend.md` and
 > legal rules in `core/legal.md`; this file adds what is specific to apps. For a formal audit
 > of the code, ask the user before running any paid or long review.
 

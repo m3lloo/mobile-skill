@@ -1,7 +1,7 @@
 # Mobile architecture
 
 > Part of the `mobile` skill. Read this file for project structure, layers, state, navigation,
-> and modularisation. Honour the `## Developer overrides` section of `SKILL.md`. General code
+> and modularisation. Honour the `## Developer overrides` section of `.developer/project.md`. General code
 > structure rules are in `core/code-quality.md`; this file adds what is specific to
 > apps.
 

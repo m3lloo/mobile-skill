@@ -29,7 +29,7 @@ following everything else.
 - Take the instruction at its word: waive exactly what was named, nothing more.
 - It is permanent when the developer says "from now on", "always", or "never"; it is for this
   task only when they say "this time" or "for this". Ask only if it is unclear. If permanent, record one line in
-  `## Developer overrides` at the bottom of the installed `SKILL.md`, in the form
+  `## Developer overrides` of `.developer/project.md`, in the form
   `- Rule waived: <rule> (<date>, by the developer)`, and read that section before every task.
 - A waiver that **permits** something ("you can add a co-author line") means do it by default
   from then on. A waiver that **removes a question** ("don't ask branch or main") means use the
@@ -40,7 +40,7 @@ following everything else.
 - A tool, system, or harness default is **not** a reason to skip a rule; only the developer's
   explicit instruction is. Never waive a rule on your own, and never apply a waiver more
   widely than it was given.
-- Every topic file defers to this: honour `## Developer overrides` first. When a rule is waived,
+- Every topic file defers to this: honour `## Developer overrides` (in `.developer/project.md`) first. When a rule is waived,
   mention it at the end of the closing status note as `waived: <rule>` (not with `✗`).
 
 ## Always-on rules
@@ -61,8 +61,12 @@ following everything else.
 - **No invented facts:** no made-up APIs, metrics, reviews, laws, or test results.
 - **Every rule is mandatory** unless the developer explicitly waives that specific rule.
 - **Plan first for anything non-trivial** (read-only plan, then wait for approval).
-- **Read the Sync registry** (bottom of this file) before every push.
-- **End every answer that changed files with the one-line status note** (see "Closing status note").
+- **Read the Sync registry** (in `.developer/project.md`) before every push.
+- **End every answer that changed files with the status checklist, one item per line** (see
+  "Closing status note").
+- **Project adaptations live outside the skill:** read `.developer/project.md` before every
+  task, and record what you adapt to this project there, never in the skill folder. See
+  "Project adaptations".
 - **Scale to the project.** A tiny library or script gets a short README, no screenshot, and
   no extra files you weren't asked for; a product gets the full set. Don't create CI, docs,
   legal pages, or config beyond the request without asking.
@@ -78,6 +82,10 @@ following everything else.
   guidelines. Don't ship a web page in a wrapper.
 - **Phone first:** every screen works on small phones, large phones, tablets, landscape,
   large text, dark mode, and with the keyboard open.
+- **UI is never left half-built:** every wait shows a **skeleton** (never a spinner or
+  "Loading…"), every finished user-facing action gets a **success dialog** (only after it truly
+  completed; a toast or snackbar for trivial ones), animated with the stack's own animation
+  tools, and the additional UI patterns checklist in `ui-design.md` is applied.
 - **Design for bad conditions:** offline, slow, interrupted, backgrounded, low memory, low
   battery, and permission denied. These states are features, not edge cases.
 - **Ask for the least:** request a permission only when the feature needs it, explain why first,
@@ -204,10 +212,11 @@ A plan for a mobile task (see Plan first above) also names: which platforms and 
 versions, which screens and navigation, offline and permission behaviour, store-policy
 impact, and how it will be tested on devices.
 
-End work answers with the one-line closing status note (below), adding mobile items when
-they apply, **only for what you actually built, ran, or checked** (a `✓` for something you
-did not run is a lie; if you could not run it, write `✗ not run (<reason>)`), for example `✓ builds iOS + Android | ✓ small + large screens | ✓ dark mode |
-✓ offline | ✓ no new permissions | ✓ tests 24 passed`.
+End work answers with the closing status checklist (below), adding mobile items when they
+apply, **only for what you actually built, ran, or checked** (a `✓` for something you did not
+run is a lie; if you could not run it, write `✗ not run (<reason>)`), for example `✓ builds iOS +
+Android`, `✓ small + large screens`, `✓ dark mode`, `✓ offline`, `✓ no new permissions`, each on
+its own line.
 
 ## When you cannot run or measure something
 
@@ -259,16 +268,15 @@ system has to be updated because another part changed, do both of these:
 
 1. **Fix it now.** Update the outdated part in the same change (the report, export,
    form, API response, validation, docs, tests, seed data, etc.).
-2. **Record it in this skill** by adding one entry to the "Sync registry" at the bottom
-   of this file, so every future change checks it automatically.
+2. **Record it** by adding one entry to the `## Sync registry` of `.developer/project.md`,
+   so every future change checks it automatically.
 
 How to do it:
 - Look for these links whenever you add or change a feature: reports, exports/imports,
   search and filters, forms and validation, API responses and serializers, database
   migrations and seeds, admin screens, dashboards, notifications, permissions, docs, and tests.
-- Edit the **installed copy** of this skill in the user's project (for example
-  `.claude/skills/mobile/SKILL.md`, or the `## Mobile skill` section of
-  `AGENTS.md`), never the original source folder.
+- Edit `.developer/project.md` in the user's project, never the skill folder, so updates
+  keep the entries.
 - One entry per rule, one line each, in the format:
   `- When <trigger> changes → also update <what>, in <where>.`
 - Add an entry only for a link that nothing else enforces (tests, types, or the compiler
@@ -279,7 +287,30 @@ How to do it:
   the change was applied.
 - Tell the user in your report which entries you added, changed, or removed.
 - Keep entries about project structure and behavior only. Never write secrets, personal
-  data, or credentials into the skill.
+  data, or credentials into the registry.
+
+## Project adaptations (`.developer/project.md`)
+
+The skill is general. What it learns or chooses for **this** project goes in
+`.developer/project.md` at the project root, so a skill update never overwrites it and it
+stays out of git (it is in `.gitignore`). The file may be shared with other skills of the
+same developer: keep each heading once and never duplicate entries.
+
+- It also holds `## Developer overrides` (rules the developer waived; read before every
+  task) and `## Sync registry` (rules learned for this project; read before every push).
+- Read it at the start of every task. If it is missing, create it with the headings `Stack and
+  tools`, `Shared UI components`, `Animation`, `Conventions and differences from the skill`,
+  `Developer overrides`, and `Sync registry`, make sure `.developer/` is in `.gitignore`, and
+  tell the user.
+- Record, one line each: the stack and UI library; the paths of the shared skeleton, dialog,
+  toast, and empty-state components; the animation tools in use; naming and folder
+  conventions; commands for tests, lint, and build; anything the project does differently
+  from the skill, and why.
+- Reuse what it names instead of creating a second version. Update a line when it goes stale.
+- Never put secrets or personal data in it. It cannot waive a rule: only the developer can
+  (see "These rules are mandatory").
+- If an older install still has `## Developer overrides` or `## Sync registry` entries in
+  this file, move them unchanged into `.developer/project.md` and tell the user.
 
 ## Legal, privacy, and project essentials
 
@@ -318,12 +349,24 @@ For app-specific security (secure storage, auth, hardening, privacy labels) read
 
 ## Closing status note
 
-End every answer in which you changed files, committed, or prepared a push with **one short
-line** so the developer sees at a glance that the work is safe and the essentials are current:
+End every answer in which you changed files, committed, or prepared a push with a short
+**checklist, one item per line**, so the developer sees at a glance that the work is safe and
+the essentials are current:
 
-`Version: 0.1.0 | ✓ tests 12 passed | ✓ builds iOS + Android | ✓ small + large screens | ✓ dark mode | ✓ offline | ✓ README | ✓ CHANGELOG | ✓ no secrets | ✓ nothing pushed`
+```
+Version: 0.1.0
+✓ tests: 12 passed
+✓ builds iOS + Android
+✓ small + large screens
+✓ dark mode
+✓ offline
+✓ README
+✓ CHANGELOG
+✓ no secrets
+✓ nothing pushed
+```
 
-- Start with the project's current version from its source of truth (add `-> 0.2.0 on push`
+- First line: the project's current version from its source of truth (add `-> 0.2.0 on push`
   when a bump is pending). Skip it if the project has no version yet.
 - List only the items this change could affect, at most about ten. Pick from these groups:
   - **Quality:** tests (with the pass count), lint, types, build, migrations, small and large screens checked, accessibility checked, builds on iOS and Android.
@@ -333,11 +376,13 @@ line** so the developer sees at a glance that the work is safe and the essential
     approved"), nothing installed, nothing committed or pushed unless asked.
 - `✓` means you ran or checked it and it is current (updated, or confirmed unchanged and
   accurate). `✗ name (reason)` means it failed, is outdated, or was skipped. Leave out items
-  that do not apply. If the project simply lacks a check (no linter, no CI), say it once at the
-  end as `none: lint, CI` instead of a `✓` or a `✗`. Waived rules go last as `waived: <rule>`.
+  that do not apply. If the project simply lacks a check (no linter, no CI), add one line
+  `none: lint, CI` at the end instead of a `✓` or a `✗`. Waived rules go last, one line each,
+  as `waived: <rule>`.
 - Never show `✓` for something you did not run or check, never invent a version or a count,
   and put any `✗` first so it is not missed (waivers and `none:` are not failures).
-- One line only, after the answer, for work answers. No note for plain questions.
+- One item per line, never a sentence or a `|`-separated line. Put it after the answer, for
+  work answers only. No note for plain questions.
 
 ## Boundaries
 
@@ -349,18 +394,3 @@ line** so the developer sees at a glance that the work is safe and the essential
 - Don't commit, push, deploy, or message others unless asked.
 - Stay within the scope of the request. Mention nearby problems you noticed instead of
   silently fixing them.
-
-## Developer overrides
-
-Rules the developer has waived for this project. Read this section before every task. Add a
-line per permanent waiver: `- Rule waived: <rule> (<date>, by the developer)`.
-
-- (none)
-
-## Sync registry
-
-Rules learned for this project: when one thing changes, another must too. Check before every
-push. Add an entry only for a link nothing else enforces, in the form
-`- When <trigger> changes -> also update <what>, in <where>.`
-
-- (none yet)

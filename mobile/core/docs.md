@@ -2,7 +2,7 @@
 
 > Part of the `mobile` skill (core engineering rules). Read this file before finishing any task that changes
 > behavior, commands, config, structure, or the UI, and on every push.
-> Honour the `## Developer overrides` section of `../SKILL.md` (rules the developer waived).
+> Honour the `## Developer overrides` section of `.developer/project.md` (rules the developer waived).
 
 Docs are part of the change. Code that changes behavior is not done until the docs match.
 

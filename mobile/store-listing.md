@@ -2,7 +2,7 @@
 
 > Part of the `mobile` skill. Read this file when preparing or updating an App Store or Google
 > Play listing and the review submission. Honour the `## Developer overrides` section of
-> `SKILL.md`. Process and rollout are in `store-release.md`; privacy answers rely on
+> `.developer/project.md`. Process and rollout are in `store-release.md`; privacy answers rely on
 > `security-privacy.md`. **Field names, character limits, and screenshot sizes change:**
 > check App Store Connect and Play Console for the current values before writing. Draft the
 > text and checklists; **never submit or publish without the developer's explicit request.**

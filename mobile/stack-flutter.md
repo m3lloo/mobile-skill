@@ -1,7 +1,7 @@
 # Stack: Flutter
 
 > Part of the `mobile` skill. Read this file when the project is Flutter. Honour the
-> `## Developer overrides` section of `SKILL.md`. Shared rules live in the other `mobile/`
+> `## Developer overrides` section of `.developer/project.md`. Shared rules live in the other `mobile/`
 > files; this file only adds what is specific to this stack. Check the current Flutter and
 > package docs before relying on a version, API, or package name.
 

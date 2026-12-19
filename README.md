@@ -1,7 +1,7 @@
 # mobile-skill
 
 [![CI](https://github.com/m3lloo/mobile-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/m3lloo/mobile-skill/actions/workflows/ci.yml)
-![Version](https://img.shields.io/badge/version-0.2.1-blue)
+![Version](https://img.shields.io/badge/version-0.3.0-blue)
 ![Licence](https://img.shields.io/badge/licence-MIT-green)
 
 A skill that makes an AI coding agent work like a senior mobile engineer: sound architecture,
@@ -33,7 +33,7 @@ The AI always follows a short set of rules and reads one topic file per task.
 
 | Area | File | Covers |
 |---|---|---|
-| Core | `SKILL.md` | Mindset, always-on rules, the router, overrides, and the Sync registry |
+| Core | `SKILL.md` | Mindset, always-on rules, and the router |
 | Architecture | `architecture.md` | Layers, state, navigation, dependency injection, environments |
 | UI | `ui-design.md` | Native feel, layouts, accessibility, dark mode, gestures, states, localisation |
 | Platforms | `platform-guidelines.md` | iOS and Android rules, permissions, background work, notifications, deep links |
@@ -66,14 +66,20 @@ The AI always follows a short set of rules and reads one topic file per task.
 ## How it behaves
 
 - **It follows the rules every time.** Every rule is mandatory unless you explicitly waive
-  that rule; permanent waivers are recorded in a **Developer overrides** section.
+  that rule; permanent waivers are recorded in the **Developer overrides** section of
+  `.developer/project.md`.
 - **It plans before non-trivial work** and asks before installing anything, submitting to a
   store, committing, or pushing.
 - **It checks facts that change.** OS versions, store policies, and package names go stale,
   so the skill tells the AI to verify them against the official documentation.
 - **It keeps the project in sync.** When a change makes something else outdated (a permission
   missing from the privacy answers, a string missing from a locale), it fixes it and records a
-  one-line rule in the **Sync registry**.
+  one-line rule in the **Sync registry** of `.developer/project.md`.
+- **It adapts to your project in a separate file.** What it learns about your stack and shared
+  components goes in `.developer/project.md` (gitignored), so skill updates never overwrite it.
+  The skill is built for one developer on one machine, not for sharing rules across a team.
+- **UI is finished, not half-built.** Skeletons instead of spinners, an animated success
+  dialog when an action completes, plus empty, error, and confirm states.
 
 ## Requirements
 
@@ -84,7 +90,7 @@ Xcode, or Android Studio); the AI asks before installing any of it.
 
 ```
 mobile/                     The skill (this is what gets installed)
-  SKILL.md                  Always-on rules, router, overrides, Sync registry
+  SKILL.md                  Always-on rules and the router
   *.md                      Topic and stack files
   core/                     General engineering files (git, docs, tests, legal, backend)
   VERSION                   Skill version
@@ -103,7 +109,8 @@ your project:
 > skill in this project.
 
 It compares versions, shows the changelog, warns you about files you edited by hand, and asks
-before changing anything. It always keeps your **Sync registry** and **Developer overrides**.
+before changing anything. Your **Sync registry**, **Developer overrides**, and adaptations live in
+`.developer/project.md`, which an update never touches.
 
 ## Contributing
 

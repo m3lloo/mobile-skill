@@ -4,7 +4,7 @@
 > rollbacks, secrets, and infrastructure. Never deploy, change production config, or install
 > anything without the user's approval (see `../SKILL.md`, Boundaries). CI and versioning are in
 > `git-and-releases.md`.
-> Honour the `## Developer overrides` section of `../SKILL.md` (rules the developer waived).
+> Honour the `## Developer overrides` section of `.developer/project.md` (rules the developer waived).
 
 ## 1. Environments
 

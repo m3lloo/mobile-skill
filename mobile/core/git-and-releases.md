@@ -2,7 +2,7 @@
 
 > Part of the `mobile` skill (core engineering rules). Read this file **before any commit, push, branch, tag,
 > release, or CI change**. The always-on rules are also summarised in `../SKILL.md`.
-> Honour the `## Developer overrides` section of `../SKILL.md` (rules the developer waived).
+> Honour the `## Developer overrides` section of `.developer/project.md` (rules the developer waived).
 
 Every project should have CI/CD and versioning. If it is missing, offer to set it up
 and ask once (in the pre-push question), unless the user already asked for it. If it exists,

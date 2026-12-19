@@ -3,7 +3,7 @@
 > Part of the `mobile` skill (core engineering rules). Read this file for logging, error tracking, monitoring,
 > alerts, health checks, and incident handling. Use the project's own tools; ask before
 > adding any package or service (see `../SKILL.md`, Boundaries).
-> Honour the `## Developer overrides` section of `../SKILL.md` (rules the developer waived).
+> Honour the `## Developer overrides` section of `.developer/project.md` (rules the developer waived).
 
 The goal: when something breaks at 3 a.m., a person can tell **what happened, to whom, and
 why** within minutes, without exposing anyone's private data.

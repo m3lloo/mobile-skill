@@ -2,7 +2,7 @@
 
 > Part of the `mobile` skill. Read this file for platform conventions, permissions, background
 > work, notifications, deep links, and capabilities. Honour the `## Developer overrides`
-> section of `SKILL.md`. **Platform rules change every year.** Check the current official
+> section of `.developer/project.md`. **Platform rules change every year.** Check the current official
 > documentation (Apple Developer, Android Developers) and store policies before relying on any
 > version number or requirement here.
 

@@ -1,7 +1,7 @@
 # Mobile testing
 
 > Part of the `mobile` skill. Read this file for unit, component, UI, and end-to-end tests,
-> device coverage, and CI. Honour the `## Developer overrides` section of `SKILL.md`. General
+> device coverage, and CI. Honour the `## Developer overrides` section of `.developer/project.md`. General
 > testing rules (what to test, keeping tests and CI current and green) are in
 > `core/testing.md`; this file adds what is specific to apps.
 

@@ -2,7 +2,7 @@
 
 > Part of the `mobile` skill. Read this file for local storage, offline-first design, sync,
 > networking, caching, and push data. Honour the `## Developer overrides` section of
-> `SKILL.md`. Server-side design is in `core/backend.md` and `core/database.md`.
+> `.developer/project.md`. Server-side design is in `core/backend.md` and `core/database.md`.
 
 ## 1. Offline-first by default
 

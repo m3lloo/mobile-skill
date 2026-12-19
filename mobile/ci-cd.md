@@ -1,7 +1,7 @@
 # Mobile CI/CD
 
 > Part of the `mobile` skill. Read this file when setting up or changing build, test, signing,
-> and store-upload pipelines. Honour the `## Developer overrides` section of `SKILL.md`. Git
+> and store-upload pipelines. Honour the `## Developer overrides` section of `.developer/project.md`. Git
 > workflow, versioning, and GitHub Releases are in `core/git-and-releases.md`; store
 > steps are in `store-release.md`; tests in `testing.md`. Action names, runner images, and tool
 > versions change: pin versions and check the current docs. **Never upload to a store from CI

@@ -3,7 +3,7 @@
 > Part of the `mobile` skill (core engineering rules). Read this file for schemas, queries, migrations, indexes,
 > backups, and any stored data. It works with any database (PostgreSQL, MySQL, SQLite,
 > SQL Server, MongoDB, and others) and any ORM or query builder; use the project's own.
-> Honour the `## Developer overrides` section of `../SKILL.md` (rules the developer waived).
+> Honour the `## Developer overrides` section of `.developer/project.md` (rules the developer waived).
 
 ## 1. Schema design
 

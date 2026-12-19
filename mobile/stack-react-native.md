@@ -1,7 +1,7 @@
 # Stack: React Native and Expo
 
 > Part of the `mobile` skill. Read this file when the project is React Native (Expo or bare).
-> Honour the `## Developer overrides` section of `SKILL.md`. Shared rules live in the other
+> Honour the `## Developer overrides` section of `.developer/project.md`. Shared rules live in the other
 > `mobile/` files; this file only adds what is specific to this stack. Check the current Expo
 > and React Native docs before relying on a version, config key, or package name.
 

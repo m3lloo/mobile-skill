@@ -42,8 +42,7 @@ If you are not sure which agent you are, ask the user.
 
 What the folder contains (all of it is copied):
 
-- `SKILL.md`: rules that always apply, the router, and the **Sync registry** and **Developer
-  overrides** the skill edits
+- `SKILL.md`: rules that always apply and the router
 - topic files: `architecture.md`, `ui-design.md`, `platform-guidelines.md`, `performance.md`,
   `data-and-networking.md`, `security-privacy.md`, `testing.md`, `store-release.md`,
   `recipes.md`, `ci-cd.md`, `store-listing.md`, `analytics-and-flags.md`,
@@ -55,6 +54,41 @@ What the folder contains (all of it is copied):
   `stack-android.md` (the AI reads only the one that matches the project)
 - `VERSION`
 
+### Create the project adaptations file
+
+The skill records what it adapts to this project in `<project>/.developer/project.md`, outside
+the skill folder, so updates never overwrite it. **If the file does not exist, create it**
+with this content (never overwrite an existing one):
+
+```markdown
+# Project adaptations
+
+Written and kept up to date by the AI. The mobile skill reads this before every task.
+It is gitignored and never replaced by a skill update.
+
+## Stack and tools
+- (stack, UI library, test, lint, and build commands)
+
+## Shared UI components
+- (paths of the skeleton, success dialog, toast, empty-state, confirm-dialog components)
+
+## Animation
+- (animation tools in use: Reanimated, Lottie, Compose, SwiftUI, Flutter; shared helpers)
+
+## Conventions and differences from the skill
+- (folder and naming conventions; anything done differently from the skill, and why)
+
+## Developer overrides
+- (none)
+
+## Sync registry
+- (none yet)
+```
+
+`## Developer overrides` (rules the developer waived) and `## Sync registry` (rules learned
+for this project) live here, not in `SKILL.md`, so no update can lose them. If the developer
+skill is also installed, both skills share this one file: keep each heading once.
+
 ## 4. If it is already installed (update)
 
 1. Read the installed `mobile/VERSION` and the source `mobile/VERSION`.
@@ -65,18 +99,21 @@ What the folder contains (all of it is copied):
    installed version (from the repo's git history or tag `v<installed version>`). If you
    cannot compare, treat every file as possibly edited. List any file the user changed by
    hand and ask, per file: keep their version, merge, or overwrite. Never overwrite silently.
-5. Replace the skill files with the new ones, **except** these two sections of the installed
-   `SKILL.md`, which hold the project's own rules and must survive every update:
-   - `## Sync registry` (rules learned for this project)
-   - `## Developer overrides` (rules the developer waived)
-
-   Copy the new `SKILL.md`, then put the user's existing entries back under the new headings,
-   unchanged. Never discard, reword, or reorder them.
+5. Replace the skill files with the new ones. The project's own rules live outside the skill,
+   in `<project>/.developer/project.md` (`## Sync registry`, `## Developer overrides`, and
+   the adaptations), so **never touch that file**. If it is missing, create it (see above).
+   **One-time migration:** if the installed `SKILL.md` still has `## Sync registry` or
+   `## Developer overrides` entries (older installs, including the `## Mobile skill`
+   section of `AGENTS.md`), copy those entries unchanged into the matching headings of
+   `.developer/project.md` *before* replacing `SKILL.md`. Never discard, reword, or reorder
+   them, and never leave two copies.
 6. If the destination exists and is **not** this skill, ask the user before overwriting. For
-   `AGENTS.md`, never replace the file; only append, and skip if a `## Mobile skill` section
-   already exists.
-7. Report: old and new version, the changelog highlights, the sections you preserved (with
-   the number of entries in each), and which files you replaced, kept, or merged.
+   `AGENTS.md`, never replace the file: append the `## Mobile skill` section if it is
+   missing; if it exists, replace only that section's body with the new `SKILL.md` body (file
+   references adjusted as in the table) and leave the rest of the file alone. For Cursor,
+   regenerate `.cursor/rules/mobile.mdc` the same way.
+7. Report: old and new version, the changelog highlights, the entries you migrated or kept
+   (with the number in each section), and which files you replaced, kept, or merged.
 
 ## 5. Rules while installing
 
@@ -88,7 +125,8 @@ What the folder contains (all of it is copied):
 - **Keep the skill out of the project's git history.** Add the installed paths to the
   project's `.gitignore` (create the file if missing; skip any line already there):
   `.claude/skills/mobile/` or `.agents/skills/mobile/` (whichever you installed), plus
-  `.cursor/rules/mobile.mdc` if you created it. Do not run `git rm` or touch history: if
+  `.cursor/rules/mobile.mdc` if you created it, and `.developer/` (the project adaptations
+  file). Do not run `git rm` or touch history: if
   those files are already tracked, tell the user instead. The skill's own `AGENTS.md`
   section is the one exception; it lives in the user's file, so leave it and mention it.
   If the user says they want the skill committed, follow that and skip this step.

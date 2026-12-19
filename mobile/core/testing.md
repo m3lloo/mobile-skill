@@ -3,7 +3,7 @@
 > Part of the `mobile` skill (core engineering rules). Read this file when you add or change a feature, fix a
 > bug, touch CI, or see a failing test. Tests are part of the change, just like docs. No
 > feature or fix is done without them.
-> Honour the `## Developer overrides` section of `../SKILL.md` (rules the developer waived).
+> Honour the `## Developer overrides` section of `.developer/project.md` (rules the developer waived).
 
 ## 1. Rules that always apply
 

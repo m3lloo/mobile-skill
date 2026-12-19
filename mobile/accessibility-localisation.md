@@ -2,7 +2,7 @@
 
 > Part of the `mobile` skill. Read this file when building or reviewing screens for
 > accessibility or adding languages. Honour the `## Developer overrides` section of
-> `SKILL.md`. The short rules are in `ui-design.md`; this file is the working checklist and test
+> `.developer/project.md`. The short rules are in `ui-design.md`; this file is the working checklist and test
 > plan. Accessibility law and standards (for example the European Accessibility Act, ADA, WCAG
 > 2.2) may apply to the app: ask the developer where users are and see `core/legal.md`.
 
