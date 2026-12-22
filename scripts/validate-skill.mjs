@@ -57,8 +57,24 @@ for (const t of [...topics, ...core]) {
   if (/\.\.\/developer\//.test(text)) fail(`${t} still points to the separate developer skill`);
 }
 
+// A quoted section after a file name, like `ui-design.md` "Motion", must be a heading in that file.
+for (const t of ['SKILL.md', ...topics, ...core]) {
+  const text = read(join(SKILL, t));
+  const dir = t.startsWith('core/') ? join(SKILL, 'core') : SKILL;
+  for (const m of text.matchAll(/`((?:\.\.\/|core\/)?[A-Za-z][A-Za-z-]*\.md)`,?\s+\(?"([^"]+)"/g)) {
+    const target = join(dir, m[1]);
+    if (!existsSync(target)) continue;
+    const headings = [...read(target).matchAll(/^#+\s+(?:\d+[A-Z]?\.\s+)?(.+)$/gm)].map((h) => h[1].trim());
+    if (!headings.includes(m[2].replace(/\s+/g, ' '))) fail(`${t} cites a missing section: ${m[1]} "${m[2]}"`);
+  }
+}
+
+const MAX_SKILL_BYTES = 12 * 1024;
+if (Buffer.byteLength(skillText) > MAX_SKILL_BYTES) fail(`SKILL.md is over ${MAX_SKILL_BYTES} bytes; move detail into a topic file`);
+
 const version = read(join(SKILL, 'VERSION')).trim();
 if (!/^\d+\.\d+\.\d+$/.test(version)) fail(`mobile/VERSION is not semver: "${version}"`);
+if (!readmeText.includes(`badge/version-${version}-`)) fail(`README.md version badge does not show ${version}`);
 const changelog = read(join(ROOT, 'CHANGELOG.md'));
 const top = /^## \[(\d+\.\d+\.\d+)\]/m.exec(changelog);
 if (!top) fail('CHANGELOG.md has no released version heading');

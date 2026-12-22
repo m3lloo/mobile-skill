@@ -2,7 +2,7 @@
 
 > Part of the `mobile` skill (core engineering rules). Read this file for logging, error tracking, monitoring,
 > alerts, health checks, and incident handling. Use the project's own tools; ask before
-> adding any package or service (see `../SKILL.md`, Boundaries).
+> adding any package or service (see `../SKILL.md`).
 > Honour the `## Developer overrides` section of `.developer/project.md` (rules the developer waived).
 
 The goal: when something breaks at 3 a.m., a person can tell **what happened, to whom, and
@@ -26,13 +26,13 @@ why** within minutes, without exposing anyone's private data.
 
 ## 2. Error tracking
 
-- Capture unhandled exceptions and rejected promises in every runtime (server, browser,
-  mobile, workers) with release version, environment, request id, and (non-personal) user
+- Capture unhandled exceptions and rejected promises in every runtime (server, app,
+  workers) with release version, environment, request id, and (non-personal) user
   context.
 - Group by root cause, scrub sensitive fields before sending, rate-limit duplicates, upload
   source maps privately.
 - Every error shown to users is friendly and carries a reference id they can quote (see the
-  500 page in `../ui-design.md`); the stack trace stays server-side.
+  error state in `../ui-design.md`); the stack trace stays server-side.
 - Treat new errors after a release as a release signal: check them first (`deploy.md`).
 
 ## 3. Metrics
@@ -43,12 +43,13 @@ why** within minutes, without exposing anyone's private data.
   saturation, errors).
 - Add business metrics that matter: sign-ups, checkouts, jobs completed, emails sent.
 - Keep label cardinality low (never user ids or raw URLs as labels).
-- Frontend: real-user Core Web Vitals (LCP, INP, CLS), JS errors, and failed requests.
+- App: crash-free rate, startup time, slow frames, ANRs and hangs, and failed requests
+  (`../performance.md`).
 
 ## 4. Tracing
 
 - Use OpenTelemetry (or the platform's tracing) for multi-service or slow-request
-  investigation: one trace id from the browser or edge through services, queues, and the
+  investigation: one trace id from the app through services, queues, and the
   database. Sample sensibly; never put personal data in span attributes.
 
 ## 5. Health checks and uptime
@@ -57,8 +58,8 @@ why** within minutes, without exposing anyone's private data.
   unauthenticated but not leaking details.
 - External uptime checks on the user-facing journey (not only the home page) from more than
   one region, plus certificate and domain expiry checks.
-- A public or internal **status page** for incidents and maintenance (see the maintenance
-  page in `../ui-design.md`).
+- A public or internal **status page** for incidents and maintenance (see the
+  maintenance state in `../ui-design.md`).
 
 ## 6. Alerts
 

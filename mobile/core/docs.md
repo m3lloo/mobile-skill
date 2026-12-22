@@ -47,9 +47,8 @@ Docs are part of the change. Code that changes behavior is not done until the do
   10. Deployment and releases
   11. Contributing
   12. License
-- **Screenshot in the README:** for projects with a UI (web app, site, desktop app, CLI
-  with visible output). Skip it for libraries and tiny scripts. If a screenshot tool is
-  needed and not installed, **ask before installing it** (see `../SKILL.md`, Boundaries); if
+- **Screenshot in the README:** for projects with a UI (the app itself, or a companion site). Skip it for libraries and tiny scripts. If a screenshot tool is
+  needed and not installed, **ask before installing it** (see `../SKILL.md`); if
   the user declines, leave the screenshot out and say so.
   - For a mobile app, capture the main screen from a **simulator or emulator** (for example
     `xcrun simctl io booted screenshot` or `adb exec-out screencap -p`) or a real device, in

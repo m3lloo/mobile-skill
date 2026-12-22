@@ -2,7 +2,7 @@
 
 > Part of the `mobile` skill (core engineering rules). Read this file for environments, hosting, deploys,
 > rollbacks, secrets, and infrastructure. Never deploy, change production config, or install
-> anything without the user's approval (see `../SKILL.md`, Boundaries). CI and versioning are in
+> anything without the user's approval (see `../SKILL.md`). CI and versioning are in
 > `git-and-releases.md`.
 > Honour the `## Developer overrides` section of `.developer/project.md` (rules the developer waived).
 
@@ -21,8 +21,8 @@
 - Follow the twelve-factor way: configuration from environment variables, validated at
   startup, with a clear failure message. Keep `.env.example` complete; never commit `.env`.
 - Secrets live in a secrets manager or the host's secret store (CI secrets, the cloud's
-  vault), never in the repo, images, logs, or client bundles. Only `PUBLIC_`-style variables
-  reach the browser, and they are not secret.
+  vault), never in the repo, images, logs, or client bundles. Public variables such as
+  `EXPO_PUBLIC_*` ship inside the app and are not secret.
 - Use separate credentials per environment, least privilege, and rotate on a schedule and on
   any suspected leak. Document how to rotate in the runbook (`observability.md`).
 - If a secret was ever committed, treat it as compromised: rotate it, then clean the history
@@ -94,58 +94,15 @@ Match the host to the project and ask the user; don't assume a vendor.
 
 ## 10. Docker (optional: only if the user wants it)
 
-**Docker is optional.** Never add Dockerfiles or compose files, never assume Docker is
-installed, and never describe Docker as required. Raise it only if the user asks, or if the
-project truly can't run without it (then ask first). If the user wants to run in Docker, the
-AI **teaches them how to set it up** step by step, at their pace, and asks before installing
-or running anything.
+Never add Dockerfiles or compose files, assume Docker is installed, or call it required unless the
+user asks. It helps with the app's backend, not with building iOS apps. If they want it:
 
-**Teaching flow**
-1. **Ask the goal:** a consistent local dev environment, a production image, or both? And
-   which operating system (Windows, macOS, Linux)?
-2. **Explain the five ideas in plain words:** an *image* is a packaged recipe; a *container*
-   is a running copy of it; a *volume* keeps data outside the container; a *network* lets
-   containers talk; *Compose* starts several together from one file.
-3. **Check and install:** ask the user to run `docker --version` and `docker compose version`.
-   If missing, point to Docker Desktop (Windows needs WSL 2 turned on; macOS and Linux have
-   their own installers) or Docker Engine on Linux, with the official docs link. Explain what
-   it installs and let the user do or approve the install. Never install it silently.
-4. **Create the files together,** explaining each line:
-   - `Dockerfile`: pinned base image, **multi-stage build** (build stage, then a small runtime
-     stage), copy dependency files first for layer caching, install production dependencies,
-     run as a **non-root user**, expose the port, add a `HEALTHCHECK`, set `CMD`.
-   - `.dockerignore`: `node_modules`, `.git`, `.env`, build output, logs, local data.
-   - `compose.yaml`: the app plus its database or cache; `ports`, `env_file`, named
-     `volumes` for data, `depends_on` with health conditions, and a dev override for hot
-     reload (bind-mount the source and run the dev server).
-5. **Teach the commands** and have the user try each: `docker compose build`,
-   `docker compose up -d`, `docker compose ps`, `docker compose logs -f app`,
-   `docker compose exec app sh`, `docker compose down` (and `down -v` only to wipe data,
-   with a warning), `docker system prune` carefully.
-6. **Verify together:** open the app, check the logs, run the tests inside the container, and
-   confirm the data survives a restart.
-7. **Document it:** add a short "Run with Docker" section to the README (prerequisites,
-   commands, ports, how to reset), update `.env.example`, `.gitignore`, and the CI workflow
-   if it builds the image (`git-and-releases.md`, `docs.md`).
-
-**Rules for good Docker files**
-- Pin image versions (tags, ideally digests); use small, maintained bases.
-- No secrets in the image, build args, or compose file; pass them at runtime from the
-  environment or a secrets store. Never copy `.env` into the image.
-- One process per container; logs to stdout and stderr; handle shutdown signals.
-- Keep data in volumes, not the container filesystem. Don't run databases in containers in
-  production unless the team can operate them; prefer a managed database.
-- Scan images for vulnerabilities (for example Trivy) in CI when the project uses images.
-
-**Common problems to help with:** port already in use; file permission errors with volumes;
-Windows line endings breaking shell scripts (`.gitattributes` with `eol=lf`); slow file
-watching on Windows and macOS bind mounts (use WSL 2 paths or polling); out-of-memory with
-WSL (limit in `.wslconfig`); stale layers (`--no-cache`); the container can't reach
-`localhost` services on the host (use `host.docker.internal` or compose service names).
-
-**Not wanted?** Remove the files, mention it in the README, and move on. Docker is never a
-condition for using the rest of this skill. When `../security-privacy.md` recommends a disposable
-container for an audit, it is a recommendation, not a requirement.
+- Ask the goal (local development, a production image, or both) and explain each file as you add it.
+- Pin base image versions, use a multi-stage build, run as a non-root user, and add a health check.
+- Never put secrets in the image, build args, or compose file, and never copy `.env` into it. Add a
+  `.dockerignore` (`node_modules`, `.git`, `.env`, build output, logs).
+- Keep data in volumes; warn before `docker compose down -v`, which deletes it.
+- Document the commands in the README and update CI if it builds the image.
 
 ## 11. Sync rules to record
 

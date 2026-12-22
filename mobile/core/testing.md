@@ -37,9 +37,9 @@ Use a pyramid: many fast tests at the bottom, few slow ones at the top.
 | **Integration** | Routes plus the real database, queues, cache, and your own services together | Use a test database or containers; reset state per test |
 | **Contract** | The shape of an API or event between services or with the frontend | Keep schemas (OpenAPI/JSON Schema) as the source of truth |
 | **End-to-end** (few) | The critical user journeys: sign up, log in, the main task, checkout | The stack's UI test tool (see `../testing.md`); keep to a small, stable set |
-| **Non-functional** (as needed) | Accessibility (axe), security checks, performance and load, visual regression | Add when the product needs them |
+| **Non-functional** (as needed) | Accessibility (see `../accessibility-localisation.md`), security checks, performance and load, visual regression | Add when the product needs them |
 
-Also test the states people forget: empty, loading, error, offline, 404, permission denied,
+Also test the states people forget: empty, loading, error, offline, permission denied,
 very long text, many items, slow network, and a phone-sized viewport.
 
 ## 3. How to write good tests
@@ -63,7 +63,7 @@ very long text, many items, slow network, and a phone-sized viewport.
   `../testing.md`) and ask before installing a new one.
 - Run the critical journeys on a small and a large phone, and test touch behavior.
 - Use stable selectors (accessibility ids and labels), not text that changes.
-- Retry only the browser step that is flaky, never the whole assertion; fix the cause.
+- Retry only the device step that is flaky, never the whole assertion; fix the cause.
 - Save traces, screenshots, and videos on failure as CI artifacts.
 
 ## 5. Coverage and quality gates

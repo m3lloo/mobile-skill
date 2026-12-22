@@ -6,6 +6,33 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+
+- Setup adds a short, marked project block to `CLAUDE.md`, `AGENTS.md`, or the Cursor rule, so the
+  git, approval, and override rules apply even when a request does not trigger the skill.
+- `core/planning-and-reporting.md` and `core/project-file.md`, holding detail moved out of `SKILL.md`.
+- `evals/`: test prompts with pass criteria for checking the skill's behaviour.
+- The validator checks quoted section references, the README version badge, and the size of
+  `SKILL.md`.
+
+### Changed
+
+- `SKILL.md` is about a third of its former size: repeated rules are merged, and the router lists
+  fewer files per task.
+- Codex, Copilot, and Cursor installs get the project block instead of the whole body of `SKILL.md`.
+- Versions are bumped and tagged when work lands on `main`, not on every topic-branch push. Signed
+  release builds are started deliberately instead of by every `v*` tag.
+- Success dialogs are for major or final actions; routine ones update the screen or show a toast.
+- Unused files are deleted only after the developer approves the list, no longer as part of a
+  commit or push.
+- The Docker guide is cut to the essentials.
+
+### Fixed
+
+- References to web pages, Playwright examples, and container advice that no longer exist.
+- The example CI workflow installs Node dependencies and builds inside `android/`.
+- Outdated advice on `EncryptedSharedPreferences`, FlashList size estimates, Isar, and EAS secrets.
+
 ## [0.3.0] - 2026-12-19
 
 ### Added

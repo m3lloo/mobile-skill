@@ -46,15 +46,15 @@
 - Prove it is unused before deleting: search the whole project (imports, config, scripts,
   docs, CI files, dynamic references) and, where available, run a tool such as `knip`,
   `depcheck`, `ts-prune`, `vulture`, or the linter's unused rules.
-- Delete only what you are sure about, and only tracked files you can recover from git.
-  List everything removed in your report, with a one-line reason each.
+- **Ask before deleting files.** List each one with a one-line reason and wait for approval; then
+  delete only files that are tracked and recoverable from git. Dead code inside files you are
+  already changing needs no question.
 - If you are not sure (could be loaded dynamically, used by an external system, or
-  looks important), **don't delete it; ask the user**.
+  looks important), **say so in the list** instead of calling it unused.
 - Never delete: source of truth data, user uploads, migrations, secrets or env files,
   lockfiles, license, CI config, or anything the user asked to keep.
 - Run the tests and build after cleaning to confirm nothing broke.
-- Do the cleanup pass when the user asks you to commit or push, limited to files you can
-  prove are unused. Leave unrelated pre-existing changes alone and list anything doubtful
-  in the report instead of deleting it. Update the README structure section and
+- Do a cleanup pass when the user asks for one. A commit or push request is not a request to
+  clean up; mention unused files you noticed in the report. Update the README structure section and
   `.gitignore` if the cleanup changes them.
 

@@ -55,7 +55,8 @@
 - Permissions and usage strings go through app config (`infoPlist`, `android.permissions`,
   plugin options), not by hand-editing generated native folders when using prebuild.
 - Environment values: `EXPO_PUBLIC_*` are **public** and shipped in the bundle; never put
-  secrets there. Use EAS secrets for build-time credentials.
+  secrets there. Use EAS environment variables with
+  secret visibility for build-time credentials.
 
 ## Build, test, release
 

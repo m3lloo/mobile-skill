@@ -25,11 +25,13 @@ Or, with a local clone:
 > Read `/path/to/mobile-skill/AI-SETUP.md` and install the mobile skill into this project.
 
 The AI copies the `mobile/` folder into your project (for Claude Code, to
-`.claude/skills/mobile/`), and tells you what it did. It copies files only (and adds the skill folder to your `.gitignore`): it runs no scripts and installs no packages.
+`.claude/skills/mobile/`), adds a short block to your `CLAUDE.md` or `AGENTS.md` so the core rules
+always apply, adds the skill folder to your `.gitignore`, and tells you what it did. It runs no
+scripts and installs no packages.
 
 ## What you get
 
-The AI always follows a short set of rules and reads one topic file per task.
+The AI always follows a short set of rules and reads only the few files a task needs.
 
 | Area | File | Covers |
 |---|---|---|
@@ -49,6 +51,8 @@ The AI always follows a short set of rules and reads one topic file per task.
 | Accessibility | `accessibility-localisation.md` | Accessibility and localisation checklists and test plans |
 | Debugging | `debugging.md` | Crash triage, logs and tools per platform, leaks, device-only bugs |
 | Upgrades | `upgrades.md` | Framework, SDK, and toolchain upgrades with a safe process |
+| Engineering | `core/planning-and-reporting.md` | When to plan, what a plan contains, the closing status note |
+| Engineering | `core/project-file.md` | Waivers, project adaptations, the Sync registry |
 | Engineering | `core/git-and-releases.md` | Branches, Conventional Commits, no co-author lines, versioning, releases |
 | Engineering | `core/docs.md` | README, changelog, `.gitignore`, simulator screenshots |
 | Engineering | `core/testing.md` | What to test, regression tests, keeping CI green |
@@ -78,8 +82,8 @@ The AI always follows a short set of rules and reads one topic file per task.
 - **It adapts to your project in a separate file.** What it learns about your stack and shared
   components goes in `.developer/project.md` (gitignored), so skill updates never overwrite it.
   The skill is built for one developer on one machine, not for sharing rules across a team.
-- **UI is finished, not half-built.** Skeletons instead of spinners, an animated success
-  dialog when an action completes, plus empty, error, and confirm states.
+- **UI is finished, not half-built.** Skeletons instead of spinners, feedback in proportion to the
+  action (a success dialog only for major ones), plus empty, error, and confirm states.
 
 ## Requirements
 
@@ -97,6 +101,7 @@ mobile/                     The skill (this is what gets installed)
 AI-SETUP.md                 Instructions the AI follows to install the skill
 AGENTS.md, CLAUDE.md        Instructions for agents working on this repository
 scripts/validate-skill.mjs  Checks that the skill files are consistent
+evals/                      Test prompts for checking the skill's behaviour
 .github/                    CI, release workflow, and templates
 ```
 

@@ -109,27 +109,30 @@ shows a skeleton shaped like the final content, so nothing jumps when it arrives
 - Show a skeleton only after about 150 ms, keep it up for at least 300 ms once shown, and
   mark it for screen readers as busy (announce when the content is ready).
 
-### Success dialog
+### Success feedback
 
-When a user-facing action finishes (saved, created, sent, paid, uploaded, submitted, deleted,
-a long task done), show a done dialog:
+Confirm every finished action, in proportion to how much it matters. Interrupting people for
+routine work feels foreign on both platforms.
 
-- Open it **only after the action has really completed**: the server or local database
-  confirmed it, and the screen state (lists, counts, caches) is already updated behind the
-  dialog. Never show it optimistically; on failure show the error state instead.
-- Content: a check mark, a headline naming what was done ("Invoice sent"), one line with the
-  real result, a primary action (View it, Done), and an optional secondary one. Add the
-  platform's success haptic.
-- Use the platform's own presentation: a centered dialog or a bottom sheet (iOS `.sheet` or
-  alert, Android `Dialog` or `ModalBottomSheet`, Flutter `showDialog` or
-  `showModalBottomSheet`, React Native `Modal`). It is accessible: focus moves into it and back
-  on close, the back gesture dismisses it, and a screen reader announces it. It fits the small
-  phone at large text sizes.
-- Animate it: the dialog enters and exits with a short fade and scale or a sheet slide, and the
-  check mark draws in (a Lottie file, or a drawn path). Keep it about 600-900 ms, never block
-  the buttons, and skip or shorten it under reduce motion.
-- Use the app's one dialog component for all of them. A trivial change (a copy, a toggle)
-  gets a toast or snackbar instead.
+| Action | Feedback |
+|---|---|
+| Routine and visible (saved, edited, toggled, added to a list) | The updated screen itself, plus a light haptic where it helps |
+| Routine but not visible, or undoable (copied, archived, deleted) | Toast or snackbar, with **Undo** where possible |
+| Major or final (payment sent, order placed, application submitted, account created, a long task done) | **Success dialog** or a full success screen |
+
+- Confirm **only after the action has really completed**: the server or local database confirmed
+  it, and lists, counts, and caches are already updated. On failure show the error state. A write
+  waiting in the offline outbox shows as pending, not as sent.
+- Success dialog content: a check mark, a headline naming what was done ("Payment sent"), one line
+  with the real result, a primary action (View it, Done), and an optional secondary one.
+- Use the platform's own presentation: a centered dialog or a bottom sheet (iOS `.sheet`,
+  Android `Dialog` or `ModalBottomSheet`, Flutter `showDialog` or `showModalBottomSheet`, React
+  Native `Modal`). Focus moves into it and back on close, the back gesture dismisses it, a screen
+  reader announces it, and it fits the small phone at large text sizes.
+- Animate it briefly (about 600-900 ms in total): a short fade and scale or sheet slide, and the
+  check mark draws in. Never block the buttons, and skip it under reduce motion.
+- Use the app's one dialog component for all of them. Toasts must stay long enough to read and
+  be announced to screen readers.
 
 Animation tools by stack (web libraries such as Motion and Anime.js do not run in native
 code, so don't add them): React Native uses **Reanimated** (plus `lottie-react-native` for the
@@ -144,11 +147,10 @@ Each screen or feature with the matching situation gets the matching pattern, in
 design system:
 
 - waits for data: **skeleton**
-- finished action: **success dialog**
+- major finished action: **success dialog**; routine one: **the updated screen, or a toast with undo**
 - no data: **empty state**
 - a failure: **error state with retry**
 - destructive action: **confirm dialog** naming the item
-- small result (copied, saved draft): **toast or snackbar**
 - submitting: **busy button, disabled while it runs**
 - form: **inline validation** and an unsaved-changes warning
 - long task with a known total: **progress**
@@ -157,7 +159,7 @@ design system:
 - unsupported version: **forced-update screen**
 
 Add a pattern here only if it applies to every app; project-specific ones go in
-`.developer/project.md` ("Project adaptations" in `SKILL.md`).
+`.developer/project.md` (see `core/project-file.md` "Adaptations").
 
 ## 9. Forms, input, and common flows
 
@@ -183,4 +185,4 @@ Add a pattern here only if it applies to every app; project-specific ones go in
 - When a string is added or changed -> also update every locale file and the screenshot tests.
 - When a screen or state is added -> also add its skeleton, empty, error, and offline states and
   accessibility labels.
-- When an action is added that can finish -> also add its success dialog (after real completion).
+- When an action is added that can finish -> also add its success feedback (after real completion).

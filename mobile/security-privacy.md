@@ -24,8 +24,9 @@ cannot hurt other users or the backend.
 
 ## 2. Storing data on the device
 
-- **Tokens, passwords, keys:** iOS Keychain, Android Keystore with encrypted storage
-  (EncryptedSharedPreferences/DataStore with Keystore keys); in cross-platform stacks use the
+- **Tokens, passwords, keys:** iOS Keychain; on Android, DataStore or a file encrypted with an
+  Android Keystore key (Jetpack `EncryptedSharedPreferences` is deprecated: don't add it to new
+  code, and plan a migration where it exists); in cross-platform stacks use the
   secure-storage module that wraps them. Never `UserDefaults`, `SharedPreferences`,
   `AsyncStorage`, plain files, or logs.
 - **Sensitive databases and files:** encrypt (SQLCipher or file-level encryption) when the data

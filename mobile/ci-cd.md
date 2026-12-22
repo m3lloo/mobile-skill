@@ -14,8 +14,11 @@
 | **Check** | every push and pull request | install with the lockfile, lint, format check, type check, unit and component tests |
 | **Build** | every push and pull request | debug (or unsigned) build for each platform to catch a broken build |
 | **UI tests** | main, nightly, or a label | emulator or device-farm end-to-end tests on critical journeys |
-| **Release build** | a version tag | signed release build, size check, symbols and mapping files saved |
+| **Release build** | started by a person, or called by the release workflow | signed release build, size check, symbols and mapping files saved |
 | **Distribute** | after the release build, manual approval | upload to TestFlight and the Play internal track; production only by a human |
+
+**Don't start signed builds from every `v*` tag.** Every version on `main` is tagged, including small
+patches, so that would spend macOS minutes and build numbers on versions nobody ships.
 
 Keep **Check** and **Build** fast (aim for under about 10-15 minutes) so developers keep them green.
 
@@ -52,6 +55,9 @@ Keep **Check** and **Build** fast (aim for under about 10-15 minutes) so develop
 
 ## 5. Example skeleton (adapt, do not paste blindly)
 
+For a bare React Native project with the native project in `android/`. A native Android project
+drops the Node steps and the `working-directory`.
+
 ```yaml
 name: Mobile CI
 on:
@@ -62,8 +68,8 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run lint && npm run typecheck && npm test
@@ -71,18 +77,26 @@ jobs:
     needs: check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 17 }
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      # Expo without a committed android/ folder: npx expo prebuild --platform android
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 17, cache: gradle }
       - run: ./gradlew assembleDebug
+        working-directory: android
 ```
 
-Add an `ios` job on `macos-latest` that runs the project's own build command. Release and
-distribute jobs trigger on tags (`v*`) and use environment secrets with required reviewers.
+Add an `ios` job on `macos-latest` that runs the project's own build command. Put the release and
+distribute jobs in their own workflow with `workflow_dispatch` (pick the tag to build) and
+environment secrets with required reviewers. To start it automatically after a GitHub Release,
+call it from the release workflow: a release created with the default `GITHUB_TOKEN` does not
+trigger `on: release` workflows.
 
 ## 6. Versioning and build numbers
 
-- Derive the user-facing version from the tag or `mobile` project source of truth and the build
+- Derive the user-facing version from the tag or the project's source of truth, and the build
   number from a monotonic value (CI run number or a counter); the store rejects repeats.
 - Tag, changelog entry, and GitHub Release follow `core/git-and-releases.md`; attach the signed
   artefact and the symbols to the release when allowed.

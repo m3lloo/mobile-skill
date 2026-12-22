@@ -152,21 +152,21 @@ dispute resolution (a placeholder for the user's jurisdiction); changes; and con
 
 ## 3. What to build in the product
 
-- **Footer links** to Privacy, Terms, Cookies, Accessibility, and Contact on every public page
-  and in the app's account or settings area. Links work and the pages render in the design
+- **Links** to Privacy, Terms, Accessibility, and Contact in the app's account or settings area,
+  and in the footer of any website it has. Links work and the pages render in the design
   system (see `../ui-design.md`), are readable and printable, and have a table of contents when long.
 - **Sign-up and checkout consent:** an unchecked checkbox where explicit agreement is needed, or
   clear "By continuing you agree to the Terms and Privacy Policy" text with working links where
   it is not; pick one consistently and record what was accepted, which
   version, and when. Marketing email is a separate, unticked opt-in.
-- **Cookie consent banner** only when non-essential cookies or trackers exist, and where the
+- **Consent prompt** (a cookie banner on a website, an in-app consent screen for SDKs) only when non-essential cookies or trackers exist, and where the
   law needs it (opt-in before tracking is required in the EU/UK and similar regimes; some
   regions only require notice and an opt-out). When opt-in applies:
   - Nothing non-essential (analytics, ads, embeds that set cookies) loads **before** consent.
   - "Accept", "Reject all" (equally easy and equally prominent), and "Manage choices" with
     categories (necessary, preferences, analytics, marketing) and plain descriptions.
   - Honour the Global Privacy Control signal (required in some US states, good practice elsewhere); remember the choice; let users change it later
-    from a footer link ("Cookie settings"); re-ask when the categories change.
+    from the app's settings or a website footer link; re-ask when the categories change.
   - Prefer privacy-friendly, cookieless analytics when it meets the need.
 - **User data rights in the product:** an account page to view and edit data, **export my data**
   (machine-readable), **delete my account** (with confirmation, a clear timeline, and real
@@ -200,8 +200,8 @@ and ask for anything unknown.
   and a lint and format config for the stack.
 - `docs/`: architecture overview, runbook (deploy, rollback, backups, on-call basics),
   and a decision log when decisions matter.
-- Web essentials: `robots.txt`, `sitemap.xml`, favicon and web manifest, custom 404 and error
-  pages (see `../ui-design.md`), correct `lang` and meta tags, and security headers (CSP,
+- Only if the project also has a website (for example to host the policy pages): `robots.txt`,
+  `sitemap.xml`, favicon and web manifest, custom 404 and error pages, correct `lang` and meta tags, and security headers (CSP,
   HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`).
 - Operations: health check endpoint, backups with a tested restore, monitoring and alerts,
   structured logs, rate limiting, and a status or maintenance page.
@@ -242,6 +242,6 @@ real paths:
 - Never copy another company's policy word for word; write from this project's facts.
 - Do not hide tracking, dark-pattern a consent banner, or make rejecting harder than accepting.
 - Do not collect or store personal data the product does not need to function.
-- Ask before adding any package for consent or analytics (see `../SKILL.md`, Boundaries).
+- Ask before adding any package for consent or analytics (see `../SKILL.md`).
 - In the final report list: the documents created, the placeholders still to fill, the laws
   assumed, and a reminder to have a lawyer review before launch.

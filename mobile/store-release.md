@@ -92,7 +92,7 @@ Common causes of rejection; check before submitting:
 
 ## 9. Sync rules to record
 
-- When the version changes -> also update build numbers on both platforms, the CHANGELOG,
+- When a new version ships -> also update build numbers on both platforms, the CHANGELOG,
   "What's new", the git tag, and the README badge.
 - When a permission, SDK, or data use changes -> also update privacy answers, the policy,
   the review notes, and the screenshots if the UI changed.

@@ -43,8 +43,8 @@
   `List`/`LazyVStack` with stable ids, `FlatList`/`FlashList`, `ListView.builder`), never a plain
   scroll view with every item built.
 - Give items **stable keys**, fixed or estimated sizes (only declare fixed item heights such as
-  `getItemLayout` when rows really are fixed; for variable heights use FlashList's estimated
-  size or the stack's measuring list), and cheap cells; avoid work in render
+  `getItemLayout` when rows really are fixed; for variable heights use FlashList, whose
+  v2 needs no size estimates but requires the New Architecture, or the stack's measuring list), and cheap cells; avoid work in render
   or `build` (no parsing, sorting, or formatting per frame); memoise heavy items.
 - Paginate and prefetch; load images at the displayed size, lazily, with a cache and placeholder.
 - Avoid nested scrolling of the same axis, layout thrash, and over-deep view hierarchies.

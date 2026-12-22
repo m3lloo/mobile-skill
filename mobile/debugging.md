@@ -3,7 +3,7 @@
 > Part of the `mobile` skill. Read this file when an app crashes, hangs, leaks, drains battery,
 > or misbehaves only on some devices. Honour the `## Developer overrides` section of
 > `.developer/project.md`. The general debugging method (reproduce, isolate, fix the cause, add a regression
-> test) is in `SKILL.md` (Debugging); this file adds what is specific to apps. Tool names and
+> test) is in `core/planning-and-reporting.md` "Doing the work"; this file adds what is specific to apps. Tool names and
 > commands change: check the current docs.
 
 ## 1. Method

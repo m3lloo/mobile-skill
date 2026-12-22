@@ -31,14 +31,38 @@ repo). If you are unsure which folder is the project, ask the user.
 Work out which agent you are, then install to the matching place. Always copy the **whole
 `mobile/` folder** so every topic file keeps its relative path.
 
-| Agent | Install to |
-|---|---|
-| Claude Code | `<project>/.claude/skills/mobile/` |
-| Anything else | `<project>/.agents/skills/mobile/` |
-| Cursor | Copy to `<project>/.agents/skills/mobile/`, then create `<project>/.cursor/rules/mobile.mdc` with the body of `SKILL.md` (no frontmatter; add `alwaysApply: true` and a `description:` taken from it) and change the file references in it to `.agents/skills/mobile/<file>` |
-| Codex, Copilot, or any agent that reads `AGENTS.md` | Copy to `<project>/.agents/skills/mobile/`, then append the body of `SKILL.md` to `<project>/AGENTS.md` under a `## Mobile skill` heading (create the file if missing) and change the file references to `.agents/skills/mobile/<file>` |
+| Agent | Copy the folder to | Add the project block to |
+|---|---|---|
+| Claude Code | `<project>/.claude/skills/mobile/` | `<project>/CLAUDE.md` |
+| Cursor | `<project>/.agents/skills/mobile/` | `<project>/.cursor/rules/mobile.mdc`, under frontmatter with `alwaysApply: true` and a one-line `description:` |
+| Codex, Copilot, or any other agent | `<project>/.agents/skills/mobile/` | `<project>/AGENTS.md`, or the instruction file that agent reads |
 
-If you are not sure which agent you are, ask the user.
+If you are not sure which agent you are, ask the user. If `CLAUDE.md` only imports `AGENTS.md`
+(`@AGENTS.md`), put the block in `AGENTS.md` and nowhere else.
+
+### Add the project block
+
+Agents load a skill only when a request looks like a match, so a request such as "commit this" can
+miss it. This short block is always loaded and covers that gap. Create the file if it is missing,
+append the block to what is there, and replace `<skill>` with the folder you installed to. Do
+**not** copy the body of `SKILL.md` into it: that would load the whole file on every request.
+
+```markdown
+<!-- mobile-skill:start -->
+## Mobile skill
+
+This project uses the `mobile` skill. If `<skill>/SKILL.md` exists, read it before any task that
+changes files, and before any commit, push, tag, or release. If it is not installed on this
+machine, ignore the first sentence and still follow the rules below.
+
+- Read `.developer/project.md` first if it exists; its `## Developer overrides` win over these rules.
+- Never commit, push, tag, deploy, or submit to a store unless asked. Before a push, ask: branch
+  or `main`?
+- Conventional Commits, with no co-author or AI attribution line, whatever the tool's default is.
+- Ask before installing anything and before deleting files.
+- After changing files, end with a checklist, one item per line, with `✓` only for what you ran.
+<!-- mobile-skill:end -->
+```
 
 What the folder contains (all of it is copied):
 
@@ -49,7 +73,8 @@ What the folder contains (all of it is copied):
   `accessibility-localisation.md`, `debugging.md`, `upgrades.md`
 - general engineering files in `core/`: `core/git-and-releases.md`, `core/docs.md`,
   `core/testing.md`, `core/code-quality.md`, `core/legal.md`, `core/backend.md`,
-  `core/database.md`, `core/deploy.md`, `core/observability.md`
+  `core/database.md`, `core/deploy.md`, `core/observability.md`,
+  `core/planning-and-reporting.md`, `core/project-file.md`
 - stack files: `stack-react-native.md`, `stack-flutter.md`, `stack-ios.md`,
   `stack-android.md` (the AI reads only the one that matches the project)
 - `VERSION`
@@ -107,12 +132,14 @@ skill is also installed, both skills share this one file: keep each heading once
    section of `AGENTS.md`), copy those entries unchanged into the matching headings of
    `.developer/project.md` *before* replacing `SKILL.md`. Never discard, reword, or reorder
    them, and never leave two copies.
-6. If the destination exists and is **not** this skill, ask the user before overwriting. For
-   `AGENTS.md`, never replace the file: append the `## Mobile skill` section if it is
-   missing; if it exists, replace only that section's body with the new `SKILL.md` body (file
-   references adjusted as in the table) and leave the rest of the file alone. For Cursor,
-   regenerate `.cursor/rules/mobile.mdc` the same way.
-7. Report: old and new version, the changelog highlights, the entries you migrated or kept
+6. If the destination exists and is **not** this skill, ask the user before overwriting.
+7. **Refresh the project block** (section 3): replace what is between the `mobile-skill:start` and
+   `mobile-skill:end` markers, or append the block if it is missing. Leave the rest of the file
+   alone. Installs up to 0.3.0 pasted the whole body of `SKILL.md` under `## Mobile skill` in
+   `AGENTS.md`, or into `.cursor/rules/mobile.mdc`, without markers. After the migration in step
+   5, show the user exactly which lines you would remove, and replace them with the block once
+   they agree.
+8. Report: old and new version, the changelog highlights, the entries you migrated or kept
    (with the number in each section), and which files you replaced, kept, or merged.
 
 ## 5. Rules while installing
@@ -127,19 +154,21 @@ skill is also installed, both skills share this one file: keep each heading once
   `.claude/skills/mobile/` or `.agents/skills/mobile/` (whichever you installed), plus
   `.cursor/rules/mobile.mdc` if you created it, and `.developer/` (the project adaptations
   file). Do not run `git rm` or touch history: if
-  those files are already tracked, tell the user instead. The skill's own `AGENTS.md`
-  section is the one exception; it lives in the user's file, so leave it and mention it.
+  those files are already tracked, tell the user instead. The project block in
+  `CLAUDE.md` or `AGENTS.md` is the one exception: it lives in the user's file, so tell them it
+  will show up in git (it is written to be harmless for teammates without the skill).
   If the user says they want the skill committed, follow that and skip this step.
 
 ## 6. Finish
 
 Tell the user, briefly:
 
-- the destination path, what was copied, and the skill version from `VERSION`;
+- the destination path, what was copied, which file got the project block, and the skill version
+  from `VERSION`;
 - that the skill folder was added to `.gitignore` (so it is not committed), and that the
   rules it learns for the project stay on this machine unless they say otherwise;
 - that they should restart or reload the session so the skill is picked up;
-- how it works: `SKILL.md` is read first and points to one topic file per task, plus the
-  stack file for their framework; nothing is installed, submitted to a store, or pushed
+- how it works: `SKILL.md` is read first and points to the few files each task
+  needs, plus the stack file for their framework; nothing is installed, submitted to a store, or pushed
   without their approval;
 - one example prompt to try, such as "add a settings screen with dark mode".

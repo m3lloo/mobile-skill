@@ -27,7 +27,8 @@
   screen state as a sealed class or freezed union (loading, data, empty, error).
 - Data: repository pattern; `dio` or `http` with interceptors in one client; `json_serializable`
   or `freezed` for models; map DTOs to domain models.
-- Storage: `drift`/`sqflite` or Isar for structured data, `shared_preferences` for small flags,
+- Storage: `drift` or `sqflite` for structured data (Isar has had no stable release for years: keep it
+  only where the project already uses it), `shared_preferences` for small flags,
   `flutter_secure_storage` for secrets (Keychain/Keystore). Never store tokens in
   `shared_preferences`.
 - Inject dependencies with Riverpod providers or `get_it`; avoid global mutable state.
