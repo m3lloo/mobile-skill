@@ -1,7 +1,7 @@
 # mobile-skill
 
 [![CI](https://github.com/m3lloo/mobile-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/m3lloo/mobile-skill/actions/workflows/ci.yml)
-![Version](https://img.shields.io/badge/version-0.3.0-blue)
+![Version](https://img.shields.io/badge/version-0.4.0-blue)
 ![Licence](https://img.shields.io/badge/licence-MIT-green)
 
 A skill that makes an AI coding agent work like a senior mobile engineer: sound architecture,

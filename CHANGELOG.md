@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-22
+
 ### Added
 
 - Setup adds a short, marked project block to `CLAUDE.md`, `AGENTS.md`, or the Cursor rule, so the
